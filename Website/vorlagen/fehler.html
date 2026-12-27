@@ -1,0 +1,5 @@
+{% extends 'grund.html' %}
+{% block titel %}{{ titel }}: Aschflut{% endblock %}
+{% block inhalt %}<h1>{{ titel }}</h1><p class="vorspann">{{ text }}</p>{% if nochmal is defined and nochmal %}
+<form method="post" action="{{ pfad }}"><input type="hidden" name="marke" value="{{ marke }}">{% for k, v in nochmal.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}<button class="knopf">Noch einmal abschicken</button></form>
+{% endif %}<a class="knopf" href="{{ weg[0] }}">{{ weg[1] }}</a>{% endblock %}

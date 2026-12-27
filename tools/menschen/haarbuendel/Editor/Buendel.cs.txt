@@ -1,0 +1,4 @@
+using UnityEditor;using UnityEngine;
+public static class Buendel{public static void Bauen(){System.IO.Directory.CreateDirectory("Aus2");PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64,new[]{UnityEngine.Rendering.GraphicsDeviceType.Direct3D11,UnityEngine.Rendering.GraphicsDeviceType.Direct3D12});
+ var m=BuildPipeline.BuildAssetBundles("Aus2",new[]{new AssetBundleBuild{assetBundleName="haarkarte",assetNames=new[]{"Assets/Haarkarte.shader"}}},BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.StandaloneWindows64);
+ var s=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Haarkarte.shader");foreach(var f in ShaderUtil.GetShaderMessages(s))Debug.Log("SHADERMELDUNG "+f.message+" "+f.line);EditorApplication.Exit(m==null?1:0);}}

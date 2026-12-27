@@ -1,0 +1,34 @@
+{% import 'bau.html' as b with context %}
+<!DOCTYPE html>
+<html lang="de" class="ohne-js">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block titel %}Aschflut{% endblock %}</title>
+<meta name="description" content="{% block kurz %}Aschflut: ein Rollenspiel über schwarzes Wasser, Glocken und vergessene Namen.{% endblock %}">
+<meta name="theme-color" content="#07090C">
+<link rel="icon" href="/statisch/marke.svg" type="image/svg+xml">
+<link rel="preload" href="/statisch/schrift/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/statisch/stil.css?{{ stempel }}">
+<script src="/statisch/seite.js?{{ stempel }}" defer></script>
+{% block mehr_kopf %}{% endblock %}
+</head>
+<body class="{% block art %}{% endblock %}">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+{% macro wege() %}
+<a href="/welt"{{ b.hier('/welt') }}>Welt</a><a href="/klassen"{{ b.hier('/klassen') }}>Klassen und Völker</a><a href="/auktion"{{ b.hier('/auktion') }}>Auktionshaus</a><a href="/neuigkeiten"{{ b.hier('/neuigkeiten') }}>Neuigkeiten</a><a href="/hilfe"{{ b.hier('/hilfe') }}>Hilfe</a>
+{% if s.s %}{% if rolle!='spieler' %}<a class="rechts" href="/verwaltung"{{ b.hier('/verwaltung') }}>Verwaltung</a><a href="/konto"{{ b.hier('/konto') }}>Mein Konto</a>{% else %}<a class="rechts" href="/konto"{{ b.hier('/konto') }}>Mein Konto</a>{% endif %}
+<form method="post" action="/abmelden"><input type="hidden" name="marke" value="{{ marke }}"><button class="wort">Abmelden</button></form>
+{% else %}<a class="rechts" href="/anmelden"{{ b.hier('/anmelden') }}>Anmelden</a>{% endif %}
+{% endmacro %}
+<header class="kopf"><div class="innen">
+<a class="marke" href="/">{{ b.z('glocke') }}Aschflut</a>
+<nav aria-label="Hauptmenü">{{ wege() }}</nav>
+<details class="menue"><summary>{{ b.z('menue') }}Menü</summary><nav aria-label="Menü">{{ wege() }}</nav></details>
+</div></header>
+<main id="inhalt" tabindex="-1">{% block ganz %}
+{% block reiter %}{% endblock %}
+<div class="seite"><div class="innen">{{ b.hinweise() }}{% block inhalt %}{% endblock %}</div></div>
+{% endblock %}</main>
+<footer class="fuss"><div class="innen"><p>Aschflut ist in Entwicklung.</p><ul>
+<li><a href="/status">Serverstatus</a></li><li><a href="/download">Download</a></li><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li></ul></div></footer>
+</body></html>

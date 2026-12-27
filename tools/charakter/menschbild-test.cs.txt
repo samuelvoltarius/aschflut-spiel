@@ -1,0 +1,54 @@
+// Prüft Spiel/Menschbild.cs gegen die übersetzte Spieldatei, ohne Unity. Aufruf: menschbild-test.py
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using System.Text.Json;using Aschflut;
+using B=Aschflut.Menschbild;using Wahl=Aschflut.Menschbild.Wahl;using Wert=Aschflut.Menschbild.Wert;
+static class T {
+ static int n;static void P(bool ok,string s){n++;if(!ok)throw new Exception("FEHLER "+s);}
+ static bool Wirft(Action a){try{a();return false;}catch(ArgumentException){return true;}}
+ static readonly JsonSerializerOptions o=new JsonSerializerOptions{IncludeFields=true,IgnoreReadOnlyProperties=true,PropertyNameCaseInsensitive=false};
+ static readonly string[] ids={null,null,null,Reisegesicht.Id(3),Reisegesicht.Id(4),Reisegesicht.Id(5)};
+ static void Hin(Eigenfigur g,int hero,string id,string wo){
+  var b=B.Aus(g,hero,id);P(b.Fehler()==null,wo+" "+b.Fehler());P(b.NurNeu().Count==0,wo+" neu");
+  var z=b.AlsEigenfigur(out var id2);P((id??"")==(id2??""),wo+" figurenId");
+  P(b.Mann==(id!=null)&&b[Wahl.Vorlage]==(id!=null?Reisegesicht.Profil(id)-3:hero),wo+" Vorlage");
+  if(g!=null&&!g.Leer){P(z.Gleich(g),wo+" Rückweg");P(z.Fehler()==null,wo+" Rückweg "+z.Fehler());}
+  P(B.Aus(z,hero,id).Gleich(b),wo+" zweimal");P(b.Alter==0,wo+" ohne Alter");
+ }
+ static int Main(string[] a){Console.OutputEncoding=new System.Text.UTF8Encoding(false);try{
+  P(Enum.GetValues(typeof(Wahl)).Length==B.Wahlen&&B.WahlListe.Length==B.Wahlen,"Zahl der Auswahlen");
+  P(Enum.GetValues(typeof(Wert)).Length==B.Werte&&B.WertListe.Length==B.Werte,"Zahl der Werte");
+  for(int i=0;i<Figurform.Anzahl;i++)P(((Wert)i).ToString()==((Figurform.F)i).ToString()&&B.WertListe[i].name==Figurform.Namen[i],"Regler "+i);
+  foreach(var w in B.WertListe)P(!string.IsNullOrEmpty(w.name)&&!string.IsNullOrEmpty(w.einheit)&&!string.IsNullOrEmpty(w.voll)&&w.von<=w.ruhe&&w.ruhe<=w.bis,"Wert "+w.name);
+  P(B.WertListe.Select(w=>w.name).Concat(B.WahlListe.Select(w=>w.name)).Distinct().Count()==B.Werte+B.Wahlen,"Namen doppelt");
+  P(B.WertListe[(int)Wert.Jahre].von>=20,"nur Erwachsene");
+  P(B.VorlagenFrau.Take(3).SequenceEqual(new[]{"Seraphine","Lyra","Aurelia"})&&B.VorlagenMann.Length==B.VorlagenFrau.Length&&B.VorlagenFrau.Length==B.WahlListe[(int)Wahl.Vorlage].werte.Length,"Voreinstellungen");
+  // Jede einzelne Auswahl und jeder Regler an beiden Grenzen, dann Zufall, in allen Fassungen und Vorlagen.
+  var r=new Random(2026);
+  for(int k=0;k<6;k++){int hero=k<3?k:1;Hin(null,hero,ids[k],"ohne Gestalt");Hin(new Eigenfigur(),hero,ids[k],"leer");
+   for(int f=0;f<40;f++)foreach(float x in new[]{-1f,1f,.123f}){var g=new Eigenfigur{version=2};g.Setze(f,x);Hin(g,hero,ids[k],"Regler "+f);P(B.Aus(g,hero,ids[k])[(Wert)f]==x,"Regler genau");}
+   for(int i=0;i<3000;i++){int v=1+i%3;var g=new Eigenfigur{version=v,name=i%4==0?null:"Mia "+i,haut=r.Next(7),haar=r.Next(7),auge=r.Next(7),frisur=r.Next(4),sprossen=(float)r.NextDouble(),groesse=(float)r.NextDouble()*2-1};
+    if(v>1){g.volk=r.Next(3);g.bart=r.Next(4);g.narbe=r.Next(5);g.tracht=r.Next(8);g.stimme=r.Next(3);g.stimmlage=(float)r.NextDouble()*2-1;if(i%5!=0){g.form=new float[i%7==0?16:40];for(int j=0;j<g.form.Length;j++)g.form[j]=(float)r.NextDouble()*2-1;}}
+    if(v>2){g.zeichen=r.Next(7);g.zeichenton=r.Next(5);g.merkmal=r.Next(4);g.ohr=r.Next(5);g.stirn=r.Next(4);g.metall=r.Next(4);g.haltung=r.Next(5);}
+    P(g.Fehler()==null,"Muster "+g.Fehler());Hin(g,hero,ids[k],"Zufall "+i);
+    if(i%50==0){var b=B.Aus(g,hero,ids[k]);b[Wert.Jahre]=61;b[Wahl.Schnitt]=2;var c=JsonSerializer.Deserialize<B>(JsonSerializer.Serialize(b,o),o);P(c.Gleich(b)&&c.Fehler()==null,"Schreiben und Lesen");}}}
+  // Falsches wird abgelehnt.
+  P(Wirft(()=>B.Aus(null,3,null))&&Wirft(()=>B.Aus(null,-1,null))&&Wirft(()=>B.Aus(null,1,"mensch.unbekannt"))&&Wirft(()=>B.Aus(new Eigenfigur{version=2,haut=99},0,null)),"Falsche Vorlage angenommen");
+  void Falsch(Action<B> t,string s){var b=new B();P(b.Fehler()==null,"Grundkörper");t(b);P(b.Fehler()!=null,s);}
+  Falsch(b=>b.fassung=5,"Neuere Fassung");Falsch(b=>b.wert[3]=float.NaN,"NaN");Falsch(b=>b.wert[(int)Wert.Jahre]=17,"Zu jung");Falsch(b=>b.wahl[0]=2,"Geschlecht");Falsch(b=>b.wahl=new int[B.Wahlen+1],"Zu viele");Falsch(b=>b.name="Falk","Reservierter Name");
+  {var b=new B();b[Wert.Jahre]=5;P(b[Wert.Jahre]==20,"Grenze beim Setzen");}
+  // Kürzere Listen: Fehlendes steht in Ruhe, Setzen füllt auf.
+  {var b=new B{wahl=new int[3],wert=new float[40]};P(b[Wert.Jahre]==28&&b[Wert.Stand]==1&&b[Wahl.Haltung]==0&&b.Fehler()==null,"Kurze Listen");b[Wert.Stand]=1.2f;P(b.wert.Length==B.Werte&&b[Wert.Jahre]==28,"Auffüllen");}
+  // Bart wie im Spiel, Kopie unabhängig.
+  {var b=B.Aus(null,1,ids[3]);P(b.BartSichtbar==2,"Falk");b[Wahl.Vorlage]=1;P(b.BartSichtbar==1,"Jorin");b[Wahl.Volk]=1;P(b.BartSichtbar==3,"Zwerg");b[Wahl.Bart]=2;P(b.BartSichtbar==2,"Gewählt");b[Wahl.Geschlecht]=0;P(b.BartSichtbar==0,"Frau");var c=b.Kopie();c[Wert.Statur]=1;c[Wahl.Haut]=3;P(b[Wert.Statur]==0&&b[Wahl.Haut]==0,"Kopie");}
+  // Eine Dorfperson mit allen Zusatzwerten.
+  {var b=B.Aus(new Eigenfigur{version=3,haut=6,haar=6,auge=1,bart=2,groesse=-.8f},1,ids[3]);b[Wahl.Schnitt]=2;b[Wert.Jahre]=74;b[Wert.Fuelle]=-.8f;b[Wert.Miene]=-.12f;b[Wert.Ruecken]=17;b[Wert.Kopfvor]=6;b[Wert.Stand]=.9f;b[Wert.BraueInnen]=2.8f;b[Wahl.ArmLinks]=3;b[Wahl.ArmRechts]=4;b[Wahl.LeereHand]=1;b[Wert.Standbein]=.6f;b[Wert.Schritt]=-.3f;b[Wert.Kopfneigung]=-4;b[Wert.Schulterfall]=.5f;P(b.Fehler()==null&&b.Alter==1&&b.NurNeu().Count==15,"Dorfperson "+b.NurNeu().Count);}
+  // Echte Spielstände: Zeilen aus menschbild-test.py.
+  int echt=0;foreach(var z in File.ReadAllLines(a[0])){using var d=JsonDocument.Parse(z);var e=d.RootElement;var g=e.GetProperty("gestalt").ValueKind==JsonValueKind.Null?null:JsonSerializer.Deserialize<Eigenfigur>(e.GetProperty("gestalt").GetRawText(),o);
+   var id=e.GetProperty("id").GetString();Hin(g,e.GetProperty("hero").GetInt32(),string.IsNullOrEmpty(id)?null:id,e.GetProperty("wo").GetString());echt++;}
+  // Liste für Blender und Server.
+  var liste=new{fassung=B.Fassung,vorlagen=new{frau=B.VorlagenFrau,mann=B.VorlagenMann,formen=new[]{0,1}.SelectMany(m=>Enumerable.Range(0,3).Select(v=>B.VorlagenForm(m==1,v))).ToArray()},voelker=Figurform.VolkNamen.Select((x,i)=>new{name=x}).ToArray(),
+   auswahl=B.WahlListe.Select((w,i)=>new{nr=i,kennung=((Wahl)i).ToString(),w.name,weg=w.weg.ToString(),w.werte}).ToArray(),
+   werte=B.WertListe.Select((w,i)=>new{nr=i,kennung=((Wert)i).ToString(),w.name,w.einheit,w.von,w.bis,w.ruhe,weg=w.weg.ToString(),w.voll,formen=w.weg!=B.Weg.Form?new string[0]:(Wert)i==Wert.Jahre?new[]{B.Form(Wert.Jahre,true)}:new[]{B.Form((Wert)i,true),B.Form((Wert)i,false)}}).ToArray()};
+  File.WriteAllText(a[1],JsonSerializer.Serialize(liste,new JsonSerializerOptions{WriteIndented=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}).Replace("\r\n","\n")+"\n");
+  Console.WriteLine($"OK {n} Prüfungen, {echt} echte Spielstände");return 0;
+ }catch(Exception e){Console.WriteLine(e.Message+"\n"+e.StackTrace);return 1;}}
+}

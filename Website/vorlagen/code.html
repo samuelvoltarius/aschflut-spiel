@@ -1,0 +1,4 @@
+{% extends 'grund.html' %}
+{% block titel %}Zweite Stufe: Aschflut{% endblock %}
+{% block inhalt %}<h1>Code eingeben</h1><p class="vorspann">Öffne deine Code-App und gib die sechs Ziffern für Aschflut ein. Ein Notfallcode geht auch.</p>{{ b.allgemein(nein) }}
+{% call b.form('/anmelden/code','formular') %}<input type="hidden" name="weiter" value="{{ weiter }}">{{ b.feld('code','Code','text','','',nein,'required autocomplete="one-time-code" maxlength="12"') }}<button class="haupt">Weiter</button>{% endcall %}{% endblock %}

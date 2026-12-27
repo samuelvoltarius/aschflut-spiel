@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block reiter %}<nav class="reiter" aria-label="Verwaltung"><ul class="innen">{% for p,n,r in (('/verwaltung','Lage','konten'),('/verwaltung/konten','Konten','konten'),('/verwaltung/figuren','Figuren','figuren'),('/verwaltung/orte','Orte und Gilden','ortUmbenennen'),('/verwaltung/auktionen','Auktionen','auktionen'),('/verwaltung/meldungen','Tickets','meldungen'),('/verwaltung/chat','Chat','chat'),('/verwaltung/dienst','Dienst','dienst'),('/verwaltung/neuigkeiten','Neuigkeiten','neuigkeiten'),('/verwaltung/protokoll','Protokoll','protokoll')) if darf(r) %}
+<li><a href="{{ p }}"{% if pfad==p or (p!='/verwaltung' and pfad.startswith(p+'/')) %} aria-current="page"{% endif %}>{{ n }}</a></li>{% endfor %}</ul></nav>{% endblock %}

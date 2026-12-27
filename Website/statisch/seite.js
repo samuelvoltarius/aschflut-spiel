@@ -1,0 +1,16 @@
+"use strict";
+document.documentElement.classList.remove("ohne-js");
+// Doppelklick: Der Knopf ruht nach dem Absenden. Die Einmal-Kennung schützt auch ohne dieses Skript.
+document.addEventListener("submit",e=>{const f=e.target;if(f.method!=="post"||e.defaultPrevented)return;if(f.dataset.unterwegs){e.preventDefault();return}f.dataset.unterwegs="1";const k=e.submitter;if(k&&!k.name)setTimeout(()=>{k.disabled=true;k.setAttribute("aria-busy","true")},0);setTimeout(()=>{delete f.dataset.unterwegs;if(k)k.disabled=false},15000)});
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+document.querySelectorAll("input[type=password]").forEach(i=>{const k=document.createElement("button");k.type="button";k.className="wort";k.textContent="Kennwort zeigen";k.addEventListener("click",()=>{const z=i.type==="password";i.type=z?"text":"password";k.textContent=z?"Kennwort verbergen":"Kennwort zeigen"});i.after(k)});
+const falsch=document.querySelector("[aria-invalid=true]");if(falsch)falsch.focus();
+{const a=document.querySelector(".reiter [aria-current]");if(a)a.closest("ul").scrollLeft=a.offsetLeft-40}
+// Restzeiten laufen mit.
+setInterval(()=>{for(const t of document.querySelectorAll("time[data-ende]")){const s=Math.floor(+t.dataset.ende-Date.now()/1000);t.textContent=s<=0?"beendet":s<60?s+" Sek.":s<3600?Math.floor(s/60)+" Min.":s<172800?Math.floor(s/3600)+" Std. "+Math.floor(s%3600/60)+" Min.":Math.floor(s/86400)+" Tage"}},1000);
+// Bild zum Ticket: hier verkleinert und neu gezeichnet, dadurch ohne Aufnahmeort.
+{const feld=document.querySelector(".bildfeld");if(feld){feld.hidden=false;const wahl=feld.querySelector("[type=file]"),ziel=feld.querySelector("[name=bild]"),wort=feld.querySelector("small"),knopf=feld.closest("form").querySelector("button.haupt");
+wahl.addEventListener("change",async()=>{ziel.value="";const d=wahl.files[0];if(!d)return;knopf.disabled=true;wort.textContent="Bild wird vorbereitet.";try{const b=await createImageBitmap(d);let r="";for(const [seite,guete] of [[1600,.82],[1280,.75],[1024,.65],[800,.55]]){const f=Math.min(1,seite/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(b.width*f));c.height=Math.max(1,Math.round(b.height*f));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);r=c.toDataURL("image/jpeg",guete).split(",")[1];if(r.length<240000)break}
+if(r.length>=240000)throw 0;ziel.value=r;wort.textContent="Bild ist bereit und geht mit dem Ticket mit."}catch{wahl.value="";wort.textContent="Dieses Bild lässt sich nicht lesen. Nimm bitte ein anderes, zum Beispiel JPG oder PNG."}knopf.disabled=false})}}
+// Name frei? Nur ein Hinweis beim Tippen, der Spielserver entscheidet beim Speichern.
+document.querySelectorAll("[data-namefrei]").forEach(i=>{const wort=document.getElementById(i.getAttribute("aria-describedby")),anfang=wort.textContent;let uhr;i.addEventListener("input",()=>{clearTimeout(uhr);const n=i.value.trim();wort.textContent=anfang;if(n.length<2)return;uhr=setTimeout(async()=>{try{const r=await fetch(i.dataset.namefrei+(i.dataset.namefrei.includes("?")?"&":"?")+"name="+encodeURIComponent(n));if(!r.ok||r.redirected)return;const a=await r.json();if(i.value.trim()===n)wort.textContent=a.frei?"Dieser Name ist frei.":a.grund}catch{}},300)})});

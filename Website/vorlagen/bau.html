@@ -1,0 +1,24 @@
+{% macro z(n) %}<svg class="z" aria-hidden="true"><use href="/statisch/zeichen.svg#{{ n }}"/></svg>{% endmacro %}
+{% macro bild(m, art='', eilig=False, alt=None) %}<img{% if art %} class="{{ art }}"{% endif %} src="/statisch/{{ m.datei }}?{{ stempel }}" alt="{{ m.alt if alt is none else alt }}" width="{{ m.breite }}" height="{{ m.hoehe }}" {{ 'fetchpriority="high"' if eilig else 'loading="lazy"' }}>{% endmacro %}
+{% macro hier(p) %}{% if pfad==p or (pfad.startswith(p+'/') and p not in ('/konto/','/verwaltung/')) %} aria-current="page"{% endif %}{% endmacro %}
+{% macro geld(n) %}<span class="zahl muenzen">{{ n|muenzen }}&nbsp;Münze{{ '' if n==1 else 'n' }}</span>{% endmacro %}
+{% macro hinweise() %}{% if hinweis %}<div class="meldung {{ hinweis[0] }}" role="{{ 'alert' if hinweis[0]=='schlecht' else 'status' }}">{{ z(hinweis[0]) }}<p>{{ hinweis[1] }}</p></div>{% endif %}{% endmacro %}
+{% macro form(ziel, klasse='', zurueck=None, suche='') %}
+<form method="post" action="{{ ziel }}" class="{{ klasse }}"><input type="hidden" name="marke" value="{{ marke }}"><input type="hidden" name="kennung" value="{{ einmal() }}"><input type="hidden" name="zurueck" value="{{ zurueck or pfad }}">{% if suche %}<input type="hidden" name="suche" value="{{ suche }}">{% endif %}
+{{ caller() }}</form>
+{% endmacro %}
+{% macro feld(name, label, typ='text', wert='', hilfe='', nein=None, zusatz='') %}
+<div class="feld"><label for="f-{{ name }}">{{ label }}</label>
+<input id="f-{{ name }}" name="{{ name }}" type="{{ typ }}" value="{{ wert }}" {{ zusatz|safe }}{% if nein and nein.feld==name %} aria-invalid="true"{% endif %} aria-describedby="h-{{ name }}">
+<div id="h-{{ name }}">{% if nein and nein.feld==name %}<span class="feldfehler" role="alert">{{ nein }}</span>{% endif %}{% if hilfe %}<small>{{ hilfe }}</small>{% endif %}</div></div>
+{% endmacro %}
+{% macro allgemein(nein) %}{% if nein and not nein.feld %}<div class="meldung schlecht" role="alert">{{ z('schlecht') }}<p>{{ nein }}</p></div>{% endif %}{% endmacro %}
+{% macro dingzeichen(ware, stueck) %}{% set d = dingbild(ware, stueck) %}{% if d %}<img class="ding r{{ stueck.guete if stueck else 0 }}" src="/statisch/gegenstand/{{ d }}.webp" alt="" width="288" height="288" loading="lazy">{% else %}{{ z(ware or stueck.fach|lower) }}{% endif %}{% endmacro %}
+{% macro zustandssatz(z) %}{% if z==0 %}Zerschlissen: Das Stück zählt erst wieder, wenn es geflickt ist. Verloren geht es nicht.{% elif z<30 %}Unter 30&nbsp;% sinken die Werte, bis es geflickt ist.{% endif %}{% endmacro %}
+{% macro dingname(name, stueck, menge=1) %}{% if stueck %}<strong class="g{{ stueck.guete }}">{{ name }}</strong><small>{{ stueck.seltenheit }}, {{ stueck.fach }}, Stufe {{ stueck.stufe }}, Gegenstandsstufe {{ stueck.gegenstandsstufe }}, Zustand {{ stueck.zustand }}&nbsp;%{% if stueck.zustand==0 %} (zerschlissen){% elif stueck.zustand<30 %} (beschädigt){% endif %}</small>{% else %}<strong>{{ menge }}× {{ name }}</strong><small>Ware</small>{% endif %}{% endmacro %}
+{% macro uhr(t) %}<time class="zahl" data-ende="{{ t }}">{{ t|spanne }}</time>{% endmacro %}
+{% macro angebot(a) %}<li><a class="zeile" href="/auktion/{{ a.id }}">{{ dingzeichen(a.ware, a.stueck) }}<span>{% if a.stueck %}{{ dingname(a.name, a.stueck) }}{% else %}<strong>{{ a.name }}</strong><small>Ware</small>{% endif %}</span>
+<span>{% if a.gebot %}<span class="unsichtbar">Höchstgebot </span>{{ geld(a.gebot) }}{% else %}<span class="unsichtbar">Startpreis </span>{{ geld(a.start) }}{% endif %}<small>{% if a.eigen %}dein Angebot, {% elif a.fuehrt %}du führst, {% endif %}{% if a.stand=='offen' %}{{ uhr(a.ende) }}{% else %}{{ inhalte.STAND[a.stand] }}{% endif %}</small></span></a></li>{% endmacro %}
+{% macro blaettern(ab, je, gesamt, rest='') %}{% if gesamt>je %}<nav class="blaettern" aria-label="Seiten">{% if ab %}<a class="knopf" href="?{{ rest }}ab={{ [ab-je,0]|max }}">Vorige</a>{% else %}<span></span>{% endif %}<span>{{ ab+1 }} bis {{ [ab+je,gesamt]|min }} von {{ gesamt }}</span>{% if ab+je<gesamt %}<a class="knopf" href="?{{ rest }}ab={{ ab+je }}">Nächste</a>{% else %}<span></span>{% endif %}</nav>{% endif %}{% endmacro %}
+{% macro grund(brisant=False, id='x') %}<div class="feld"><label for="grund-{{ id }}">Grund</label><input id="grund-{{ id }}" name="grund" required minlength="8" maxlength="300"><small>Steht im Protokoll.</small></div>
+{% if brisant and not ist_frisch %}<div class="feld"><label for="code-{{ id }}">Code aus deiner App</label><input id="code-{{ id }}" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="12"><small>Gilt danach zehn Minuten für weitere Eingriffe.</small></div>{% endif %}{% endmacro %}

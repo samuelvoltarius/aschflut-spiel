@@ -1,0 +1,4 @@
+{% extends 'v_grund.html' %}
+{% block titel %}Konten: Verwaltung{% endblock %}
+{% block inhalt %}<h1>Konten</h1><form method="get" class="reihe schmal"><div class="feld"><label for="q">{{ 'E-Mail oder Kontonummer' if voll else 'Ganze E-Mail oder Kontonummer' }}</label><input id="q" name="q" type="search" value="{{ q }}"></div><button>Suchen</button></form><br>
+{% if konten %}<ul class="liste">{% for k in konten %}<li><a class="zeile" href="/verwaltung/konten/{{ k.id }}">{{ b.z('schloss' if k.gesperrt else 'figur') }}<span><strong>{{ k.mail }}</strong><small>seit {{ k.angelegt|datum }}</small></span><span>{{ ROLLENNAME[k.rolle] }}{% if k.gesperrt %}<small>gesperrt</small>{% elif not k.bestaetigt %}<small>nicht bestätigt</small>{% endif %}</span></a></li>{% endfor %}</ul>{{ b.blaettern(ab,30,gesamt,url({'q':q})+'&') }}{% else %}<div class="leer"><p>Kein Konto gefunden.</p></div>{% endif %}{% endblock %}

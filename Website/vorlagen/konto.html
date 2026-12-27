@@ -1,0 +1,13 @@
+{% extends 'kontogrund.html' %}
+{% block titel %}Meine Figuren: Aschflut{% endblock %}
+{% block inhalt %}<h1>Meine Figuren</h1>
+{% if s.s.loeschen_ab %}<div class="meldung schlecht">{{ b.z('schlecht') }}<p>Dieses Konto wird am {{ s.s.loeschen_ab|zeitpunkt }} gelöscht. <a href="/konto/daten">Abbrechen</a></p></div>{% endif %}
+{% if not figuren %}<p class="vorspann">Noch ist keine Figur mit deinem Konto verbunden.</p>{% else %}<ul class="liste">{% for f in figuren %}
+<li class="figur{% if f.haupt %} haupt-figur{% endif %}"><img src="/statisch/{{ bilder.gesicht(f) }}?{{ stempel }}" alt="Beispielbild" width="320" height="320"><div><h2><a href="/konto/figur/{{ f.id }}">{{ f.name }}</a></h2>
+<p>{{ f.klasse }}{% if f.volk %}, {{ f.volk }}{% endif %}{% if f.herkunft %}, {{ f.herkunft }}{% endif %}</p>
+<p class="merkmale"><span>Stufe <span class="zahl">{{ f.stufe }}</span></span>{{ b.geld(f.gold) }}<span>{{ f.wo }}</span><span class="leise">{{ f.zustand }}</span>{% if f.ungelesen %}<a href="/konto/post?figur={{ f.id }}">{{ f.ungelesen }} neue Post</a>{% endif %}</p>
+{% if f.sperre %}<p class="feldfehler">Gesperrt{% if f.sperre.bis %} bis {{ f.sperre.bis|zeitpunkt }}{% endif %}. Grund: {{ f.sperre.grund }}</p>{% endif %}
+{% if f.haupt %}<p><strong>Hauptfigur.</strong> Bezahlt im Auktionshaus und bekommt die Ware.</p>{% endif %}</div>
+<div class="taten"><a class="knopf" href="/konto/figur/{{ f.id }}">Gegenstände</a>{% if not f.haupt %}{% call b.form('/konto/haupt') %}<input type="hidden" name="held" value="{{ f.id }}"><button>Zur Hauptfigur machen</button>{% endcall %}{% endif %}</div></li>{% endfor %}</ul>
+<br><p class="leise">Die Bilder sind Beispiele. Das selbst gestaltete Gesicht zeigt nur das Spiel.</p>{% endif %}
+<div class="tafel abschnitt schmal"><h2>Figur verbinden</h2><p>Fordere im Spiel einen Kopplungscode an und trage ihn hier ein. Er gilt zehn Minuten.</p><br>{% call b.form('/konto/verbinden','reihe') %}<div class="feld"><label for="code">Kopplungscode</label><input id="code" name="code" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><button{% if not figuren %} class="haupt"{% endif %}>Verbinden</button>{% endcall %}</div>{% endblock %}

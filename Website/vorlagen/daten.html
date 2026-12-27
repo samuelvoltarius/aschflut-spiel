@@ -1,0 +1,5 @@
+{% extends 'kontogrund.html' %}
+{% block titel %}Meine Daten: Aschflut{% endblock %}
+{% block inhalt %}<h1>Meine Daten</h1><div class="schmal"><h2>Herunterladen</h2><p>Du bekommst eine Datei mit allem, was zu deinem Konto gespeichert ist: Adresse, Geräte, Tickets, Figuren, Post und Auktionen.</p><br>{% call b.form('/konto/daten/laden') %}<button>Datei herunterladen</button>{% endcall %}
+<div class="abschnitt"><h2>Konto löschen</h2>{% if s.s.loeschen_ab %}<p>Dein Konto wird am {{ s.s.loeschen_ab|zeitpunkt }} gelöscht.</p><br>{% call b.form('/konto/daten/loeschen') %}<input type="hidden" name="was" value="abbrechen"><button class="haupt">Löschung abbrechen</button>{% endcall %}
+{% else %}<p>Nach 14 Tagen verschwinden Adresse, Kennwort und Geräte. Deine Figuren verlassen die Welt. Bis dahin kannst du die Löschung hier abbrechen.</p><details><summary>Konto löschen</summary>{% call b.form('/konto/daten/loeschen') %}{{ b.feld('alt','Kennwort','password','','',None,'required autocomplete="current-password"') }}<button class="gefahr">Löschung in 14 Tagen vormerken</button>{% endcall %}</details>{% endif %}</div></div>{% endblock %}

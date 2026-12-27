@@ -1,0 +1,5 @@
+{% extends 'grund.html' %}
+{% block titel %}Anmelden: Aschflut{% endblock %}
+{% block inhalt %}<h1>Anmelden</h1>{{ b.allgemein(nein) }}
+{% call b.form('/anmelden','formular') %}<input type="hidden" name="weiter" value="{{ weiter }}">{{ b.feld('mail','E-Mail','email',f.get('mail',''),'',nein,'required autocomplete="username" maxlength="200"') }}{{ b.feld('kennwort','Kennwort','password','','',nein,'required autocomplete="current-password" maxlength="200"') }}<button class="haupt">Anmelden</button>{% endcall %}
+<br><p><a href="/vergessen">Kennwort vergessen</a></p><p>Noch kein Konto? <a href="/registrieren">Konto anlegen</a></p>{% endblock %}

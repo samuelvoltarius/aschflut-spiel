@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block titel %}{{ titel }}: Aschflut{% endblock %}
+{% block inhalt %}<h1>{{ titel }}</h1><p class="vorspann">{{ text }}</p>{% if lokal %}<div class="meldung ruhe schmal">{{ b.z('brief') }}<p>Testbetrieb: Es wird nichts verschickt. Die Nachricht liegt als Textdatei im Ordner „briefe“ bei den Daten der Website.</p></div>{% endif %}{% if weg %}<a class="knopf haupt" href="{{ weg[0] }}">{{ weg[1] }}</a>{% endif %}{% endblock %}

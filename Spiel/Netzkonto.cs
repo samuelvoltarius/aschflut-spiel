@@ -1,0 +1,26 @@
+using System;using System.IO;using System.Runtime.InteropServices;using System.Security.Cryptography;using System.Text;using System.Collections.Generic;using UnityEngine;
+namespace Aschflut {
+// Windows user-bound DPAPI. The only persisted bytes are ciphertext; the
+// account key is an opaque digest, and callers must explicitly opt in.
+public static class Netzkonto {
+ [StructLayout(LayoutKind.Sequential)]struct Blob{public int size;public IntPtr data;}
+ [DllImport("crypt32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern bool CryptProtectData(ref Blob input,string description,IntPtr entropy,IntPtr reserved,IntPtr prompt,int flags,out Blob output);
+ [DllImport("crypt32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern bool CryptUnprotectData(ref Blob input,out IntPtr description,IntPtr entropy,IntPtr reserved,IntPtr prompt,int flags,out Blob output);
+ [DllImport("kernel32.dll")]static extern IntPtr LocalFree(IntPtr p);
+ static byte[] Geheim(byte[] quelle,bool schuetzen){
+  Blob a=new Blob{size=quelle.Length,data=Marshal.AllocHGlobal(quelle.Length)},b=default;IntPtr beschreibung=IntPtr.Zero;
+  try{Marshal.Copy(quelle,0,a.data,quelle.Length);bool ok=schuetzen?CryptProtectData(ref a,"Aschflut Weltkonto",IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,1,out b):CryptUnprotectData(ref a,out beschreibung,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,1,out b);if(!ok||b.size<=0||b.size>65536)throw new InvalidOperationException("Windows-Datenschutz nicht verfügbar.");var wert=new byte[b.size];Marshal.Copy(b.data,wert,0,b.size);return wert;}
+  finally{for(int i=0;i<a.size;i++)Marshal.WriteByte(a.data,i,0);Marshal.FreeHGlobal(a.data);if(b.data!=IntPtr.Zero){for(int i=0;i<b.size;i++)Marshal.WriteByte(b.data,i,0);LocalFree(b.data);}if(beschreibung!=IntPtr.Zero)LocalFree(beschreibung);}
+ }
+ public static string Pfad(string root,int port,string name){if(string.IsNullOrWhiteSpace(root)||port<1||port>65535||string.IsNullOrWhiteSpace(name))throw new ArgumentException();byte[] raw=Encoding.UTF8.GetBytes(port+"/"+name);try{using(var h=SHA256.Create()){var hash=h.ComputeHash(raw);var key=BitConverter.ToString(hash).Replace("-","").ToLowerInvariant();return Path.Combine(root,"NetzKonten",key+".dat");}}finally{Array.Clear(raw,0,raw.Length);}}
+ [Serializable] sealed class KontoDaten{public string name,form,rolle,ticket;public int port,figur;}
+ public sealed class Eintrag{public string name,form,rolle;public int figur;}
+ static string LeseDatei(string path){var fi=new FileInfo(path);if(!fi.Exists||fi.Length<=0||fi.Length>65536)throw new InvalidOperationException("Kein gespeichertes Weltkonto.");byte[] krypt=File.ReadAllBytes(path),roh=null;try{roh=Geheim(krypt,false);return Encoding.UTF8.GetString(roh);}finally{Array.Clear(krypt,0,krypt.Length);if(roh!=null)Array.Clear(roh,0,roh.Length);}}
+ static KontoDaten Entpacke(string roh){if(!roh.StartsWith("AFK1\n",StringComparison.Ordinal))return null;try{return JsonUtility.FromJson<KontoDaten>(roh.Substring(5));}catch(ArgumentException){return null;}}
+ public static void Sichern(string root,int port,string name,string ticket,string form,string rolle,int figur){if(string.IsNullOrEmpty(ticket)||ticket.Length>8192)throw new ArgumentException();string path=Pfad(root,port,name);Directory.CreateDirectory(Path.GetDirectoryName(path));string text="AFK1\n"+JsonUtility.ToJson(new KontoDaten{name=name,port=port,ticket=ticket,form=form,rolle=rolle,figur=figur});byte[] roh=Encoding.UTF8.GetBytes(text),krypt=null;try{krypt=Geheim(roh,true);string tmp=path+"."+Guid.NewGuid().ToString("N")+".neu";try{using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(krypt,0,krypt.Length);f.Flush(true);}if(File.Exists(path))File.Replace(tmp,path,null);else File.Move(tmp,path);}finally{if(File.Exists(tmp))File.Delete(tmp);}}finally{Array.Clear(roh,0,roh.Length);if(krypt!=null)Array.Clear(krypt,0,krypt.Length);}}
+ public static string Laden(string root,int port,string name){string roh=LeseDatei(Pfad(root,port,name));var d=Entpacke(roh);if(d==null){if(roh.StartsWith("AFK1\n",StringComparison.Ordinal))throw new InvalidOperationException("Ungültiges Weltkonto.");return roh;}if(d.port!=port||d.name!=name||string.IsNullOrEmpty(d.ticket))throw new InvalidOperationException("Ungültiges Weltkonto.");return d.ticket;}
+ public static Eintrag[] Liste(string root,int port){var liste=new List<Eintrag>();string ordner=Path.Combine(root,"NetzKonten");if(!Directory.Exists(ordner))return liste.ToArray();int geprueft=0;foreach(string path in Directory.EnumerateFiles(ordner,"*.dat")){if(++geprueft>128)break;try{var d=Entpacke(LeseDatei(path));if(d==null||d.port!=port||string.IsNullOrWhiteSpace(d.name)||string.IsNullOrEmpty(d.ticket)||!string.Equals(Path.GetFullPath(path),Path.GetFullPath(Pfad(root,port,d.name)),StringComparison.OrdinalIgnoreCase))continue;if(d.form!="m"&&d.form!="w"||!Netzklassen.Gilt(d.rolle)||d.figur<0||d.figur>5||d.form=="m"&&d.figur<3||d.form=="w"&&d.figur>2)continue;liste.Add(new Eintrag{name=d.name,form=d.form,rolle=d.rolle,figur=d.figur});}catch(Exception){}}
+  liste.Sort((a,b)=>string.Compare(a.name,b.name,StringComparison.OrdinalIgnoreCase));return liste.ToArray();}
+ public static void Vergessen(string root,int port,string name){string path=Pfad(root,port,name);if(File.Exists(path))File.Delete(path);}
+}
+}

@@ -1,0 +1,9 @@
+using UnityEngine;using UnityEditor;using System.Linq;using System.IO;
+public static class Probe{
+ [System.Serializable]class G{public float[] min,max;}[System.Serializable]class T{public string name,datei;public G grenzen;public int[] dreiecke;}[System.Serializable]class J{public T[] teile,kleinteile,moebel,haeuser;}
+ public static void Lauf(){var j=JsonUtility.FromJson<J>(File.ReadAllText("Assets/teile.json"));int gut=0,schlecht=0;
+ foreach(var t in j.teile.Concat(j.kleinteile??new T[0]).Concat(j.moebel??new T[0]).Concat(j.haeuser??new T[0])){var o=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Teile/"+Path.GetFileName(t.datei));if(!o){Debug.Log("[Haus] FEHLT "+t.name);schlecht++;continue;}
+  var lg=o.GetComponent<LODGroup>();var f=o.GetComponentsInChildren<MeshFilter>().First(q=>q.name.EndsWith("LOD0"));var m=f.sharedMesh;var a=f.transform.TransformPoint(m.bounds.min);var b=f.transform.TransformPoint(m.bounds.max);var lo=Vector3.Min(a,b);var hi=Vector3.Max(a,b);
+  float d=Mathf.Max((lo-new Vector3(t.grenzen.min[0],t.grenzen.min[1],t.grenzen.min[2])).magnitude,(hi-new Vector3(t.grenzen.max[0],t.grenzen.max[1],t.grenzen.max[2])).magnitude);
+  bool ok=d<.02f&&lg&&lg.lodCount>=3&&m.triangles.Length/3==t.dreiecke[0]&&m.colors.Length>0&&f.transform.rotation==Quaternion.identity;if(ok)gut++;else{schlecht++;Debug.Log($"[Haus] ABWEICHUNG {t.name} {d} lod={(lg?lg.lodCount:0)} rot={f.transform.eulerAngles} {m.triangles.Length/3}/{t.dreiecke[0]}");}}
+ Debug.Log($"[Haus] gut {gut}, schlecht {schlecht}");}}

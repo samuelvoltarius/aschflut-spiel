@@ -1,0 +1,51 @@
+// haarton ist eine HDRP-Feinkarte: R 0,5 lässt die Farbe, darunter wird die Strähne dunkler (Faktor (2R)²).
+// Haarkarten von figurenbau: feste Tiefe ab 0,62, darüber weich geblendet, Schatten ab 0,5.
+Shader "Aschflut/Haarkarte" {
+ Properties {_MainTex("Farbe",2D)="white"{} _Bump("Normal",2D)="bump"{} _Ton("Haarton",2D)="white"{} _MitTon("Ton",Float)=1 _Dye("Faktor",Vector)=(1,1,1,1) _Glanz("Glanz",Float)=1}
+ SubShader { Tags{"Queue"="AlphaTest+40" "RenderType"="TransparentCutout"} Cull Off
+ CGINCLUDE
+ #pragma target 4.5
+ #include "UnityCG.cginc"
+ #include "Lighting.cginc"
+ #include "AutoLight.cginc"
+ #ifndef SHADOW_COORDS
+ #define SHADOW_COORDS(x)
+ #define TRANSFER_SHADOW(o)
+ #endif
+ sampler2D _MainTex,_Bump,_Ton;float _MitTon,_Glanz;float4 _Dye;float3 _BottomLight,_TopLight;
+ struct In{float4 vertex:POSITION;float3 normal:NORMAL;float4 tangent:TANGENT;float4 uv:TEXCOORD0;float4 uv1:TEXCOORD1;};
+ struct Out{float4 pos:SV_POSITION;float3 P:TEXCOORD0;float3 N:TEXCOORD1;float4 T:TEXCOORD2;float3 uv:TEXCOORD3;SHADOW_COORDS(4)};
+ Out vs(In v){Out o;UNITY_INITIALIZE_OUTPUT(Out,o);o.pos=UnityObjectToClipPos(v.vertex);o.P=mul(unity_ObjectToWorld,v.vertex).xyz;o.N=UnityObjectToWorldNormal(v.normal);o.T=float4(UnityObjectToWorldDir(v.tangent.xyz),v.tangent.w);o.uv=float3(v.uv.xy,v.uv1.x);TRANSFER_SHADOW(o);return o;}
+ ENDCG
+ Pass { Tags{"LightMode"="ForwardBase"} ZWrite On ColorMask 0
+ CGPROGRAM
+ #pragma vertex vs
+ #pragma fragment tiefe
+ float4 tiefe(Out i):SV_Target{clip(tex2D(_MainTex,i.uv.xy).a-.62);return 0;}
+ ENDCG }
+ Pass { Tags{"LightMode"="ForwardBase"} ZWrite Off ZTest LEqual Blend SrcAlpha OneMinusSrcAlpha,Zero One
+ CGPROGRAM
+ #pragma vertex vs
+ #pragma fragment farbe
+ #pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap novertexlight
+ float4 farbe(Out i):SV_Target{
+  float4 d=tex2D(_MainTex,i.uv.xy);clip(d.a-.02);d.rgb*=_Dye.rgb*lerp(1,pow(saturate(2*tex2D(_Ton,float2(i.uv.z,.5)).r),2),_MitTon);
+  float3 V=normalize(_WorldSpaceCameraPos-i.P),N=normalize(i.N),T=normalize(i.T.xyz),B=cross(N,T)*i.T.w;N*=dot(N,V)<0?-1:1;
+  float3 b=tex2D(_Bump,i.uv.xy).xyz*2-1;N=normalize(N*max(.2,b.z)+T*b.x+B*b.y);float3 L=normalize(_WorldSpaceLightPos0.xyz),H=normalize(V+L);
+  UNITY_LIGHT_ATTENUATION(schatten,i,i.P);
+  float s=dot(B,H),streif=pow(saturate(1-s*s),40),nl=saturate(dot(N,L)*.7+.3);
+  float3 c=d.rgb*(lerp(_BottomLight,_TopLight,N.y*.5+.5)+_LightColor0.rgb*nl*schatten*.9)+_LightColor0.rgb*schatten*nl*streif*.03*_Glanz;
+  return float4(c,saturate(d.a*1.15));
+ }
+ ENDCG }
+ Pass { Tags{"LightMode"="ShadowCaster"}
+ CGPROGRAM
+ #pragma vertex vsS
+ #pragma fragment psS
+ #pragma multi_compile_shadowcaster
+ struct S{V2F_SHADOW_CASTER;float2 uv:TEXCOORD1;};
+ S vsS(appdata_base v){S o;TRANSFER_SHADOW_CASTER_NORMALOFFSET(o);o.uv=v.texcoord.xy;return o;}
+ float4 psS(S i):SV_Target{clip(tex2D(_MainTex,i.uv).a-.5);SHADOW_CASTER_FRAGMENT(i)}
+ ENDCG }
+ }
+}

@@ -1,0 +1,46 @@
+{% extends 'grund.html' %}
+{% block titel %}Aschflut: Die Flut nimmt. Die Glocke ruft.{% endblock %}
+{% block art %}auf-bild{% endblock %}
+{% block mehr_kopf %}<script src="/statisch/start.js?{{ stempel }}" defer></script>{% endblock %}
+{% block ganz %}
+{% set folge = bilder.folge() %}
+<section class="flutnacht{% if not folge %} still{% endif %}" id="flut" aria-label="Die Flutnacht"><div class="buehne">
+{{ b.bild(bilder.KOPF, 'ersatz', True, '') }}{% if folge %}<canvas aria-hidden="true"{% for k,(o,n) in folge.items() %} data-{{ k }}="/statisch/{{ o }}/" data-{{ k }}-zahl="{{ n }}"{% endfor %} data-stempel="{{ stempel }}"></canvas>{% endif %}
+<div class="vers eins"><h1 class="wortmarke">Aschflut</h1><p>Schwarzes Wasser kommt in der Nacht und nimmt sogar die Namen mit.</p>
+<div class="taten-quer">{% if konto %}<a class="knopf haupt" href="/konto">Zu meinen Figuren</a>{% else %}<a class="knopf haupt" href="/registrieren">Konto anlegen</a>{% endif %}</div></div>
+<div class="vers weitere"><p>Danach fragt niemand mehr nach dir. Nur die Glocken vergessen nicht.</p></div>
+</div></section>
+
+<section class="block" id="erwachen"><div class="innen erwachen">
+<div class="gross"><h2>Du bist nicht der Einzige</h2><br><p>Neben dir am Ufer kommen andere zu sich. Man nennt euch die Gerufenen. Keiner weiß noch, wer er war.</p><p>Stirbst du, holt dich die Glocke wieder. Darum kannst du wagen, was andere nicht können. Und darum bitten sie dich um Hilfe.</p></div>
+<div><h3>Woran wir gerade bauen</h3><p class="leise">Aschflut ist noch nicht veröffentlicht. So weit sind wir:</p><br>
+<ul class="stand"><li><b>Spielbar</b><span>Der Glockenbruch mit Schmiedewacht, Wäldern, Höhlen und Jagd</span></li><li><b>Spielbar</b><span>Sechs Klassen mit je drei Wegen, drei Völker, Handwerk und Handel im Ort</span></li><li class="plan"><b>In Arbeit</b><span>Drei weitere Völker, die gemeinsame Welt und die eigene Vorgeschichte je Volk</span></li><li class="plan"><b>Geplant</b><span>Dungeons, in denen die Flutnacht nie aufhört, und Raids an den Quellen der Flut</span></li></ul></div>
+</div></section>
+
+<section class="ruf" id="ruf"><canvas aria-hidden="true"></canvas><div class="innen">
+<h2>Wen eine Glocke beim Namen ruft, den gibt das Wasser zurück.</h2>
+<form novalidate><div class="feld"><label for="name">Dein Name</label><input id="name" maxlength="18" autocomplete="off" spellcheck="false" aria-describedby="namefehler"><span class="feldfehler" id="namefehler" role="alert"></span></div><button class="haupt">Glocke läuten</button></form>
+<div class="name" aria-hidden="true"><span class="oben"></span><span class="unten"></span></div>
+<p class="antwort" aria-live="polite"></p>
+</div></section>
+
+{% set erstes = "/statisch/" ~ bilder.ORT.format(ort=inhalte.ORTE[0][0], zeit="daemmerung") ~ "?" ~ stempel %}
+<section class="orte" id="orte" aria-labelledby="ortetitel" data-muster="/statisch/{{ bilder.ORT }}?{{ stempel }}">
+<img class="da" src="{{ erstes }}" alt="{{ inhalte.ORTE[0][1] }}, Dämmerung" width="{{ bilder.ORT_MASS[0] }}" height="{{ bilder.ORT_MASS[1] }}" loading="lazy"><img alt="" src="{{ erstes }}" width="{{ bilder.ORT_MASS[0] }}" height="{{ bilder.ORT_MASS[1] }}" loading="lazy">
+<div class="innen"><h2 id="ortetitel">Derselbe Ort, eine andere Stunde</h2><p>Alle Bilder stammen aus dem Spiel.</p>
+<fieldset class="wahl"><legend class="unsichtbar">Ort</legend>{% for o,n in inhalte.ORTE %}<label><input type="radio" name="ort" value="{{ o }}" data-name="{{ n }}"{% if loop.first %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</fieldset>
+<fieldset class="wahl"><legend class="unsichtbar">Tageszeit und Wetter</legend>{% for o,n in inhalte.ZEITEN %}<label><input type="radio" name="zeit" value="{{ o }}" data-name="{{ n }}"{% if o=='daemmerung' %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</fieldset></div></section>
+
+<section class="block" id="klassen"><div class="innen"><h2>Was hast du in der Flutnacht getan?</h2>
+<ul class="klassen">{% for k in inhalte.KLASSEN %}<li>{{ b.bild(bilder.KLASSEN[k.id]) }}<h3>{{ k.name }}</h3><p class="satz">{{ k.satz }}</p><p>{{ k.was }}</p></li>{% endfor %}</ul>
+<br><p><a href="/klassen">Alle Klassen, Wege und Völker</a></p></div></section>
+
+<section class="block nachtmarkt" id="markt">{{ b.bild(bilder.MARKT) }}<div class="innen erwachen"><div><h2>Das Auktionshaus hat offen</h2><br><p>Biete von hier aus mit den Münzen deiner Hauptfigur. Was du kaufst, wartet in ihrer Post.</p><br><a class="knopf" href="/auktion">Zum Auktionshaus</a></div>
+<div id="marktlage" aria-live="polite"{% if not lage %} data-warte{% endif %}>{% if angebote %}<ul class="liste">{% for a in angebote %}{{ b.angebot(a) }}{% endfor %}</ul>{% elif lage %}<p class="leer">Gerade liegt nichts aus. Sobald jemand etwas einstellt, steht es hier.</p>{% else %}<p class="leer">Der Spielserver antwortet gerade nicht. Das Auktionshaus zeigt seine Angebote, sobald er wieder da ist.</p>{% endif %}</div></div></section>
+
+{% if neues %}<section class="block"><div class="innen"><h2>Neuigkeiten</h2><br><ul class="liste">{% for n in neues %}<li><a class="zeile" href="/neuigkeiten/{{ n.id }}">{{ b.z('brief') }}<strong>{{ n.titel }}</strong><span class="leise">{{ n.zeit|datum }}</span></a></li>{% endfor %}</ul></div></section>{% endif %}
+
+<section class="schluss" id="schluss">{{ b.bild(bilder.SCHLUSS) }}<div class="innen"><h2>Leg dein Konto an, bevor die Flut wiederkommt</h2>
+<div class="taten-quer">{% if konto %}<a class="knopf haupt" href="/konto">Zu meinen Figuren</a>{% else %}<a class="knopf haupt" href="/registrieren">Konto anlegen</a>{% endif %}<a class="knopf" href="/welt">Die Welt von Aschflut</a></div></div></section>
+<nav class="pegel" aria-label="Abschnitte"><i></i><ul>{% for i,n in (('flut','Flutnacht'),('erwachen','Erwachen'),('ruf','Der Ruf'),('orte','Orte'),('klassen','Klassen'),('markt','Auktionshaus'),('schluss','Konto anlegen')) %}<li><a href="#{{ i }}"><span>{{ n }}</span></a></li>{% endfor %}</ul></nav>
+{% endblock %}

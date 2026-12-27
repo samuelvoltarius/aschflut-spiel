@@ -1,0 +1,11 @@
+{% extends 'grund.html' %}
+{% block titel %}Klassen und Völker: Aschflut{% endblock %}
+{% macro arbeit() %}<span class="inarbeit">In Arbeit</span>{% endmacro %}
+{% block inhalt %}<h1>Klassen und Völker</h1><p class="vorspann">Volk und Herkunft sagen, wo du warst. Die Klasse sagt, was du in der Flutnacht getan hast.</p>
+<p class="fliess">Du wählst eines von drei Völkern und eine der folgenden Klassen. Jede hat drei Wege, unter denen du dich später entscheidest.</p>
+<h2 class="abschnitt">Spielbare Klassen</h2>
+<ul class="klassen">{% for k in inhalte.KLASSEN %}<li>{{ b.bild(bilder.KLASSEN[k.id]) }}<h3>{{ k.name }}</h3><p class="satz">{{ k.waffe }}</p><p>{{ k.was }}</p><ul class="wege">{% for n,rolle,t,stand in k.wege %}<li><strong>{{ n }}</strong> {% if not stand %}{{ arbeit() }}{% endif %}<small>{{ rolle }}</small>{% if t %}<p>{{ t }}</p>{% endif %}{% if stand not in ('','da') %}<p class="leise">Heißt im Spiel noch „{{ stand }}“.</p>{% endif %}</li>{% endfor %}</ul></li>{% endfor %}</ul>
+<div class="fliess"><h2>Freie Hand</h2><p>Du kannst auch ohne feste Klasse beginnen und tragen, was du findest. Deinen Weg wählst du erst am Ende der Ausbildung.</p></div>
+<h2 class="abschnitt">Spielbare Völker</h2><p class="fliess">Das Volk ändert Aussehen und Vorgeschichte, nicht deine Kampfwerte.</p><br>{% for v in inhalte.VOELKER %}<div class="volk">{{ b.bild(bilder.VOELKER[v.name]) }}<div><h3>{{ v.name }}</h3><p>{{ v.glaube }} {{ v.streit }}</p></div></div>{% endfor %}
+<h2 class="abschnitt">Völker in Arbeit</h2><p class="fliess">Was {{ arbeit() }} trägt, kannst du noch nicht spielen, und die Namen können sich noch ändern.</p>
+<ul class="kommend">{% for v in inhalte.VOELKER_IN_ARBEIT %}<li>{{ arbeit() }}<h3>{{ v.name }}</h3><p>{{ v.glaube }}</p><p>{{ v.heimat }}</p></li>{% endfor %}</ul>{% endblock %}

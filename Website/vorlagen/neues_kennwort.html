@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block titel %}Neues Kennwort: Aschflut{% endblock %}
+{% block inhalt %}<h1>Neues Kennwort</h1>{{ b.allgemein(nein) }}{% if gueltig %}{% call b.form(pfad,'formular') %}{{ b.feld('kennwort','Neues Kennwort','password','','Mindestens zehn Zeichen. Danach sind alle Geräte abgemeldet.',nein,'required autocomplete="new-password" minlength="10" maxlength="200"') }}<button class="haupt">Kennwort festlegen</button>{% endcall %}{% else %}<p class="vorspann">Dieser Link ist abgelaufen oder schon benutzt.</p><a class="knopf" href="/vergessen">Neuen Link anfordern</a>{% endif %}{% endblock %}

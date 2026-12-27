@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block titel %}{{ n.titel }}: Aschflut{% endblock %}
+{% block inhalt %}<article class="fliess"><h1>{{ n.titel }}</h1><p class="leise">{{ n.zeit|datum }}</p><br>{% for t in n.inhalt.replace('\r','').split('\n\n') if t.strip() %}<p>{{ t }}</p>{% endfor %}</article><br><p><a href="/neuigkeiten">Alle Neuigkeiten</a></p>{% endblock %}

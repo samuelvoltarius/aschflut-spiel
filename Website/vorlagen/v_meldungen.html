@@ -1,0 +1,3 @@
+{% extends 'v_grund.html' %}
+{% block titel %}Tickets: Verwaltung{% endblock %}
+{% block inhalt %}<h1>Tickets</h1><p><a href="?alle={{ 0 if alle else 1 }}">{{ 'Nur offene zeigen' if alle else 'Auch erledigte zeigen' }}</a></p><br>{% if tickets %}<ul class="liste">{% for m in tickets %}<li><a class="zeile" href="/verwaltung/meldungen/{{ m.id }}">{{ b.z('brief') }}<span><strong>{{ m.art }}{% if m.name %}, {{ m.name }}{% endif %}</strong><small>{{ m.anfang }}{{ ' …' if m.anfang|length==90 }}</small></span><span>{{ m.stand }}<small>{{ m.geaendert|datum }}</small></span></a></li>{% endfor %}</ul>{% else %}<div class="leer"><p>Nichts offen.</p></div>{% endif %}{{ b.blaettern(ab,50,ab+tickets|length+(1 if tickets|length==50 else 0),'alle=%d&'|format(alle)) }}{% endblock %}

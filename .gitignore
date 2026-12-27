@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+Bauprojekt/
+Library/
+Temp/
+Logs/
+UserSettings/
+*.sqlite*
+*.db

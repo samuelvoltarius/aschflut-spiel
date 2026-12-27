@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block reiter %}<nav class="reiter" aria-label="Konto"><ul class="innen">{% for p,n in (('/konto','Figuren'),('/konto/post','Post'),('/auktion/meine','Meine Auktionen'),('/konto/meldungen','Tickets'),('/konto/sicherheit','Sicherheit'),('/konto/daten','Meine Daten')) %}
+<li><a href="{{ p }}"{% if pfad==p or (p=='/konto' and pfad.startswith('/konto/figur')) %} aria-current="page"{% endif %}>{{ n }}</a></li>{% endfor %}</ul></nav>{% endblock %}

@@ -1,0 +1,1120 @@
+{
+ "name": "muehle_putzmauer",
+ "label": "muehle_putzmauer",
+ "type": "graph",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "seed_int": 0,
+ "longdesc": "",
+ "shortdesc": "",
+ "nodes": [
+  {
+   "name": "fbm2_1",
+   "type": "fbm2",
+   "node_position": {
+    "x": -2340,
+    "y": 0
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 5,
+    "scale_y": 5,
+    "folds": 0,
+    "iterations": 4,
+    "persistence": 0.55,
+    "offset": 0
+   },
+   "seed_int": 7919,
+   "seed": 0
+  },
+  {
+   "name": "fbm2_2",
+   "type": "fbm2",
+   "node_position": {
+    "x": -2080,
+    "y": 0
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 7,
+    "scale_y": 7,
+    "folds": 0,
+    "iterations": 4,
+    "persistence": 0.55,
+    "offset": 0
+   },
+   "seed_int": 15838,
+   "seed": 0
+  },
+  {
+   "name": "bricks_uneven3_3",
+   "type": "bricks_uneven3",
+   "node_position": {
+    "x": -1820,
+    "y": 0
+   },
+   "parameters": {
+    "rows": 14,
+    "iterations": 8,
+    "min_size": 0.12,
+    "mortar": 0.05,
+    "bevel": 0.14,
+    "round": 0.14,
+    "corner": 0.1
+   },
+   "seed_int": 23757,
+   "seed": 0
+  },
+  {
+   "name": "biegen_4",
+   "type": "shader",
+   "node_position": {
+    "x": -1560,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 31676,
+   "seed": 0,
+   "shader_model": {
+    "name": "Biegen",
+    "code": "",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "q",
+      "type": "f",
+      "label": "Bild",
+      "default": "0.5"
+     },
+     {
+      "name": "x",
+      "type": "f",
+      "label": "x",
+      "default": "0.5"
+     },
+     {
+      "name": "y",
+      "type": "f",
+      "label": "y",
+      "default": "0.5"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "$q(fract($uv+0.026*(vec2($x($uv),$y($uv))-0.5)))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "los_5",
+   "type": "shader",
+   "node_position": {
+    "x": -1300,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 39595,
+   "seed": 0,
+   "shader_model": {
+    "name": "Los",
+    "code": "vec2 $(name_uv)_o = $q($uv).xy;\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "q",
+      "type": "rgba",
+      "label": "Steine",
+      "default": "vec4(0.0)"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "rand($(name_uv)_o+vec2(0.137,0.731))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "biegen_6",
+   "type": "shader",
+   "node_position": {
+    "x": -1040,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 47514,
+   "seed": 0,
+   "shader_model": {
+    "name": "Biegen",
+    "code": "",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "q",
+      "type": "f",
+      "label": "Bild",
+      "default": "0.5"
+     },
+     {
+      "name": "x",
+      "type": "f",
+      "label": "x",
+      "default": "0.5"
+     },
+     {
+      "name": "y",
+      "type": "f",
+      "label": "y",
+      "default": "0.5"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "$q(fract($uv+0.026*(vec2($x($uv),$y($uv))-0.5)))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "fbm2_7",
+   "type": "fbm2",
+   "node_position": {
+    "x": -780,
+    "y": 0
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 6,
+    "scale_y": 6,
+    "folds": 0,
+    "iterations": 5,
+    "persistence": 0.55,
+    "offset": 0
+   },
+   "seed_int": 55433,
+   "seed": 0
+  },
+  {
+   "name": "fbm2_8",
+   "type": "fbm2",
+   "node_position": {
+    "x": -520,
+    "y": 0
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 30,
+    "scale_y": 30,
+    "folds": 0,
+    "iterations": 5,
+    "persistence": 0.6,
+    "offset": 0
+   },
+   "seed_int": 63352,
+   "seed": 0
+  },
+  {
+   "name": "fbm2_9",
+   "type": "fbm2",
+   "node_position": {
+    "x": -2600,
+    "y": 260
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 120,
+    "scale_y": 120,
+    "folds": 0,
+    "iterations": 3,
+    "persistence": 0.6,
+    "offset": 0
+   },
+   "seed_int": 71271,
+   "seed": 0
+  },
+  {
+   "name": "fbm2_10",
+   "type": "fbm2",
+   "node_position": {
+    "x": -2340,
+    "y": 260
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 3,
+    "scale_y": 3,
+    "folds": 0,
+    "iterations": 6,
+    "persistence": 0.52,
+    "offset": 0
+   },
+   "seed_int": 79190,
+   "seed": 0
+  },
+  {
+   "name": "voronoi2_11",
+   "type": "voronoi2",
+   "node_position": {
+    "x": -2080,
+    "y": 260
+   },
+   "parameters": {
+    "scale_x": 7,
+    "scale_y": 7,
+    "stretch_x": 1,
+    "stretch_y": 1,
+    "intensity": 1,
+    "randomness": 1
+   },
+   "seed_int": 87109,
+   "seed": 0
+  },
+  {
+   "name": "biegen_12",
+   "type": "shader",
+   "node_position": {
+    "x": -1820,
+    "y": 260
+   },
+   "parameters": {},
+   "seed_int": 95028,
+   "seed": 0,
+   "shader_model": {
+    "name": "Biegen",
+    "code": "",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "q",
+      "type": "f",
+      "label": "Bild",
+      "default": "0.5"
+     },
+     {
+      "name": "x",
+      "type": "f",
+      "label": "x",
+      "default": "0.5"
+     },
+     {
+      "name": "y",
+      "type": "f",
+      "label": "y",
+      "default": "0.5"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "$q(fract($uv+0.05*(vec2($x($uv),$y($uv))-0.5)))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "fbm2_13",
+   "type": "fbm2",
+   "node_position": {
+    "x": -1560,
+    "y": 260
+   },
+   "parameters": {
+    "noise": 1,
+    "scale_x": 4,
+    "scale_y": 7,
+    "folds": 0,
+    "iterations": 5,
+    "persistence": 0.6,
+    "offset": 0
+   },
+   "seed_int": 102947,
+   "seed": 0
+  },
+  {
+   "name": "steinform_14",
+   "type": "shader",
+   "node_position": {
+    "x": -1300,
+    "y": 260
+   },
+   "parameters": {},
+   "seed_int": 110866,
+   "seed": 0,
+   "shader_model": {
+    "name": "Steinform",
+    "code": "float $(name_uv)_a = $a($uv);\nfloat $(name_uv)_b = $b($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     },
+     {
+      "name": "b",
+      "type": "f",
+      "label": "b",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "smoothstep(0.02,0.6,$(name_uv)_a+($(name_uv)_b-0.5)*0.5)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "putzrest_15",
+   "type": "shader",
+   "node_position": {
+    "x": -1040,
+    "y": 260
+   },
+   "parameters": {},
+   "seed_int": 118785,
+   "seed": 0,
+   "shader_model": {
+    "name": "Putzrest",
+    "code": "float $(name_uv)_a = $a($uv);\nfloat $(name_uv)_b = $b($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     },
+     {
+      "name": "b",
+      "type": "f",
+      "label": "b",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "smoothstep(0.500,0.512,$(name_uv)_a+0.05*($(name_uv)_b-0.5))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "putzdicke_16",
+   "type": "shader",
+   "node_position": {
+    "x": -780,
+    "y": 260
+   },
+   "parameters": {},
+   "seed_int": 126704,
+   "seed": 0,
+   "shader_model": {
+    "name": "Putzdicke",
+    "code": "float $(name_uv)_a = $a($uv);\nfloat $(name_uv)_b = $b($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     },
+     {
+      "name": "b",
+      "type": "f",
+      "label": "b",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "smoothstep(0.47,0.60,$(name_uv)_a+0.05*($(name_uv)_b-0.5))"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "haarriss_17",
+   "type": "shader",
+   "node_position": {
+    "x": -520,
+    "y": 260
+   },
+   "parameters": {},
+   "seed_int": 134623,
+   "seed": 0,
+   "shader_model": {
+    "name": "Haarriss",
+    "code": "float $(name_uv)_a = $a($uv);\nfloat $(name_uv)_b = $b($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     },
+     {
+      "name": "b",
+      "type": "f",
+      "label": "b",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "smoothstep(0.016,0.0,$(name_uv)_a)*smoothstep(0.42,0.60,$(name_uv)_b)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "höhe_18",
+   "type": "shader",
+   "node_position": {
+    "x": -2600,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 142542,
+   "seed": 0,
+   "shader_model": {
+    "name": "Höhe",
+    "code": "float $(name_uv)_s = $s($uv);\nfloat $(name_uv)_t = $t($uv);\nfloat $(name_uv)_f = $f($uv);\nfloat $(name_uv)_d = $d($uv);\nfloat $(name_uv)_g = $g($uv);\nfloat $(name_uv)_r = $r($uv);\nfloat $(name_uv)_p = $p($uv);\nfloat $(name_uv)_k = $k($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "s",
+      "type": "f",
+      "label": "s",
+      "default": "0.0"
+     },
+     {
+      "name": "t",
+      "type": "f",
+      "label": "t",
+      "default": "0.0"
+     },
+     {
+      "name": "f",
+      "type": "f",
+      "label": "f",
+      "default": "0.0"
+     },
+     {
+      "name": "d",
+      "type": "f",
+      "label": "d",
+      "default": "0.0"
+     },
+     {
+      "name": "g",
+      "type": "f",
+      "label": "g",
+      "default": "0.0"
+     },
+     {
+      "name": "r",
+      "type": "f",
+      "label": "r",
+      "default": "0.0"
+     },
+     {
+      "name": "p",
+      "type": "f",
+      "label": "p",
+      "default": "0.0"
+     },
+     {
+      "name": "k",
+      "type": "f",
+      "label": "k",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "clamp(mix($(name_uv)_s*(0.40+0.16*($(name_uv)_t-0.5)+0.12*($(name_uv)_f-0.5))+(1.0-$(name_uv)_s)*(0.14+0.08*$(name_uv)_f),0.58+0.16*$(name_uv)_d+0.10*($(name_uv)_g-0.5)+0.05*($(name_uv)_f-0.5)-0.10*$(name_uv)_r,$(name_uv)_p)+0.02*($(name_uv)_k-0.5),0.0,1.0)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "lagerstein_19",
+   "type": "shader",
+   "node_position": {
+    "x": -2340,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 150461,
+   "seed": 0,
+   "shader_model": {
+    "name": "Lagerstein",
+    "code": "float $(name_uv)_f = $f($uv);\nfloat $(name_uv)_t = $t($uv);\nfloat $(name_uv)_s = $s($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "f",
+      "type": "f",
+      "label": "f",
+      "default": "0.0"
+     },
+     {
+      "name": "t",
+      "type": "f",
+      "label": "t",
+      "default": "0.0"
+     },
+     {
+      "name": "s",
+      "type": "f",
+      "label": "s",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "rgb",
+      "rgb": "mix(mix(vec3(0.192,0.161,0.122),vec3(0.278,0.235,0.188),$(name_uv)_f),mix(vec3(0.353,0.294,0.235),vec3(0.498,0.427,0.345),$(name_uv)_t)*(0.76+0.48*$(name_uv)_f),$(name_uv)_s)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "kalkputz_20",
+   "type": "shader",
+   "node_position": {
+    "x": -2080,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 158380,
+   "seed": 0,
+   "shader_model": {
+    "name": "Kalkputz",
+    "code": "float $(name_uv)_g = $g($uv);\nfloat $(name_uv)_f = $f($uv);\nfloat $(name_uv)_n = $n($uv);\nfloat $(name_uv)_r = $r($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "g",
+      "type": "f",
+      "label": "g",
+      "default": "0.0"
+     },
+     {
+      "name": "f",
+      "type": "f",
+      "label": "f",
+      "default": "0.0"
+     },
+     {
+      "name": "n",
+      "type": "f",
+      "label": "n",
+      "default": "0.0"
+     },
+     {
+      "name": "r",
+      "type": "f",
+      "label": "r",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "rgb",
+      "rgb": "mix(vec3(0.541,0.490,0.408),vec3(0.659,0.612,0.525),clamp($(name_uv)_g*1.5-0.25,0.0,1.0))*(0.86+0.28*$(name_uv)_f)*(1.0-0.40*smoothstep(0.46,0.70,$(name_uv)_n))*(1.0-0.45*$(name_uv)_r)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "farbe_21",
+   "type": "shader",
+   "node_position": {
+    "x": -1820,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 166299,
+   "seed": 0,
+   "shader_model": {
+    "name": "Farbe",
+    "code": "vec3 $(name_uv)_a = $a($uv);\nvec3 $(name_uv)_b = $b($uv);\nfloat $(name_uv)_d = $d($uv);\nfloat $(name_uv)_p = $p($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "rgb",
+      "label": "a",
+      "default": "vec3(0.0)"
+     },
+     {
+      "name": "b",
+      "type": "rgb",
+      "label": "b",
+      "default": "vec3(0.0)"
+     },
+     {
+      "name": "d",
+      "type": "f",
+      "label": "d",
+      "default": "0.0"
+     },
+     {
+      "name": "p",
+      "type": "f",
+      "label": "p",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "rgb",
+      "rgb": "mix($(name_uv)_a,$(name_uv)_b*mix(0.72,1.0,$(name_uv)_d),$(name_uv)_p)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "rauheit_22",
+   "type": "shader",
+   "node_position": {
+    "x": -1560,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 174218,
+   "seed": 0,
+   "shader_model": {
+    "name": "Rauheit",
+    "code": "float $(name_uv)_n = $n($uv);\nfloat $(name_uv)_f = $f($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "n",
+      "type": "f",
+      "label": "n",
+      "default": "0.0"
+     },
+     {
+      "name": "f",
+      "type": "f",
+      "label": "f",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "clamp(0.90-0.14*smoothstep(0.46,0.70,$(name_uv)_n)+0.08*($(name_uv)_f-0.5),0.0,1.0)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "Material",
+   "type": "material",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "type": "Color",
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1
+    },
+    "metallic": 0,
+    "roughness": 1,
+    "emission_energy": 1,
+    "normal": 1,
+    "ao": 1,
+    "depth_scale": 0.5,
+    "flags_transparent": false,
+    "sss": 0,
+    "size": 11
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "unteres byte_23",
+   "type": "shader",
+   "node_position": {
+    "x": -1300,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 182137,
+   "seed": 0,
+   "shader_model": {
+    "name": "Unteres Byte",
+    "code": "float $(name_uv)_a = $a($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "fract(clamp($(name_uv)_a,0.0,0.9999)*255.0)"
+     }
+    ],
+    "parameters": []
+   }
+  },
+  {
+   "name": "oberes byte_24",
+   "type": "shader",
+   "node_position": {
+    "x": -1040,
+    "y": 520
+   },
+   "parameters": {},
+   "seed_int": 190056,
+   "seed": 0,
+   "shader_model": {
+    "name": "Oberes Byte",
+    "code": "float $(name_uv)_a = $a($uv);\n",
+    "global": "",
+    "instance": "",
+    "inputs": [
+     {
+      "name": "a",
+      "type": "f",
+      "label": "a",
+      "default": "0.0"
+     }
+    ],
+    "outputs": [
+     {
+      "type": "f",
+      "f": "1.0-floor(clamp($(name_uv)_a,0.0,0.9999)*255.0)/255.0"
+     }
+    ],
+    "parameters": []
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "bricks_uneven3_3",
+   "from_port": 0,
+   "to": "biegen_4",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_1",
+   "from_port": 0,
+   "to": "biegen_4",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_2",
+   "from_port": 0,
+   "to": "biegen_4",
+   "to_port": 2
+  },
+  {
+   "from": "bricks_uneven3_3",
+   "from_port": 1,
+   "to": "los_5",
+   "to_port": 0
+  },
+  {
+   "from": "los_5",
+   "from_port": 0,
+   "to": "biegen_6",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_1",
+   "from_port": 0,
+   "to": "biegen_6",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_2",
+   "from_port": 0,
+   "to": "biegen_6",
+   "to_port": 2
+  },
+  {
+   "from": "voronoi2_11",
+   "from_port": 1,
+   "to": "biegen_12",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_1",
+   "from_port": 0,
+   "to": "biegen_12",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_2",
+   "from_port": 0,
+   "to": "biegen_12",
+   "to_port": 2
+  },
+  {
+   "from": "biegen_4",
+   "from_port": 0,
+   "to": "steinform_14",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "steinform_14",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_10",
+   "from_port": 0,
+   "to": "putzrest_15",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "putzrest_15",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_10",
+   "from_port": 0,
+   "to": "putzdicke_16",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "putzdicke_16",
+   "to_port": 1
+  },
+  {
+   "from": "biegen_12",
+   "from_port": 0,
+   "to": "haarriss_17",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_7",
+   "from_port": 0,
+   "to": "haarriss_17",
+   "to_port": 1
+  },
+  {
+   "from": "steinform_14",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 0
+  },
+  {
+   "from": "biegen_6",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 2
+  },
+  {
+   "from": "putzdicke_16",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 3
+  },
+  {
+   "from": "fbm2_7",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 4
+  },
+  {
+   "from": "haarriss_17",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 5
+  },
+  {
+   "from": "putzrest_15",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 6
+  },
+  {
+   "from": "fbm2_9",
+   "from_port": 0,
+   "to": "höhe_18",
+   "to_port": 7
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "lagerstein_19",
+   "to_port": 0
+  },
+  {
+   "from": "biegen_6",
+   "from_port": 0,
+   "to": "lagerstein_19",
+   "to_port": 1
+  },
+  {
+   "from": "steinform_14",
+   "from_port": 0,
+   "to": "lagerstein_19",
+   "to_port": 2
+  },
+  {
+   "from": "fbm2_7",
+   "from_port": 0,
+   "to": "kalkputz_20",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "kalkputz_20",
+   "to_port": 1
+  },
+  {
+   "from": "fbm2_13",
+   "from_port": 0,
+   "to": "kalkputz_20",
+   "to_port": 2
+  },
+  {
+   "from": "haarriss_17",
+   "from_port": 0,
+   "to": "kalkputz_20",
+   "to_port": 3
+  },
+  {
+   "from": "lagerstein_19",
+   "from_port": 0,
+   "to": "farbe_21",
+   "to_port": 0
+  },
+  {
+   "from": "kalkputz_20",
+   "from_port": 0,
+   "to": "farbe_21",
+   "to_port": 1
+  },
+  {
+   "from": "putzdicke_16",
+   "from_port": 0,
+   "to": "farbe_21",
+   "to_port": 2
+  },
+  {
+   "from": "putzrest_15",
+   "from_port": 0,
+   "to": "farbe_21",
+   "to_port": 3
+  },
+  {
+   "from": "fbm2_13",
+   "from_port": 0,
+   "to": "rauheit_22",
+   "to_port": 0
+  },
+  {
+   "from": "fbm2_8",
+   "from_port": 0,
+   "to": "rauheit_22",
+   "to_port": 1
+  },
+  {
+   "from": "höhe_18",
+   "from_port": 0,
+   "to": "unteres byte_23",
+   "to_port": 0
+  },
+  {
+   "from": "höhe_18",
+   "from_port": 0,
+   "to": "oberes byte_24",
+   "to_port": 0
+  },
+  {
+   "from": "farbe_21",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "rauheit_22",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "unteres byte_23",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 5
+  },
+  {
+   "from": "oberes byte_24",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 6
+  }
+ ]
+}

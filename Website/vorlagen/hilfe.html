@@ -1,0 +1,4 @@
+{% extends 'grund.html' %}
+{% block titel %}Hilfe: Aschflut{% endblock %}
+{% block inhalt %}<h1>Hilfe</h1><ul class="liste schmal">{% for f,a in inhalte.FRAGEN %}<li><details><summary>{{ f }}</summary><p>{{ a }}</p><br></details></li>{% endfor %}</ul>
+<div class="abschnitt schmal"><h2>Etwas anderes?</h2><p>Schreib uns ein Ticket. Die Antwort erscheint in deinem Konto.</p><br><a class="knopf" href="/konto/meldungen">Ticket schreiben</a></div>{% endblock %}

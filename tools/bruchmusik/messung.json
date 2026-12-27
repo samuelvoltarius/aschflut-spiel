@@ -1,0 +1,221 @@
+{
+  "scope": "Offline · Unity input assets",
+  "rate_hz": 32000,
+  "tempo_bpm": 80.0,
+  "files": {
+    "Bruchcanto0.ogg": {
+      "rms_dBFS": -17.083,
+      "true_peak_dBTP": -4.403,
+      "mono_loss_dB": -1.978,
+      "frames": 3072000,
+      "bytes": 1336983,
+      "sha256": "af2a3bf1272bcb13a35811031518eb59771545040a01ed4c6f186b675e4e5eaa",
+      "seam": {
+        "step": 0.004827,
+        "step_p95": 0.020295,
+        "edge_rms_dBFS": -19.535
+      },
+      "second_vorbis": {
+        "step": 0.008551,
+        "step_p95": 0.020313,
+        "edge_rms_dBFS": -19.503,
+        "offset_samples": [
+          0,
+          0
+        ]
+      }
+    },
+    "Bruchcanto1.ogg": {
+      "rms_dBFS": -18.531,
+      "true_peak_dBTP": -3.974,
+      "mono_loss_dB": -1.612,
+      "frames": 3072000,
+      "bytes": 1601696,
+      "sha256": "57dc6b145af838bbecd1152445c013ca6c1792aaed2f4caeb4a483e814e18855",
+      "seam": {
+        "step": 0.00285,
+        "step_p95": 0.022521,
+        "edge_rms_dBFS": -12.9
+      },
+      "second_vorbis": {
+        "step": 0.007372,
+        "step_p95": 0.022413,
+        "edge_rms_dBFS": -12.864,
+        "offset_samples": [
+          0,
+          0
+        ]
+      }
+    },
+    "Bruchcanto2.ogg": {
+      "rms_dBFS": -18.276,
+      "true_peak_dBTP": -4.444,
+      "mono_loss_dB": -1.52,
+      "frames": 3072000,
+      "bytes": 1525993,
+      "sha256": "ba509566beee38dce7107e0914bd126e28b14c9e3eef842cdad992dbf9b479db",
+      "seam": {
+        "step": 0.008684,
+        "step_p95": 0.025204,
+        "edge_rms_dBFS": -17.888
+      },
+      "second_vorbis": {
+        "step": 0.008506,
+        "step_p95": 0.025211,
+        "edge_rms_dBFS": -17.876,
+        "offset_samples": [
+          0,
+          0
+        ]
+      }
+    },
+    "BruchWind.ogg": {
+      "rms_dBFS": -25.101,
+      "true_peak_dBTP": -9.749,
+      "mono_loss_dB": -0.855,
+      "frames": 960000,
+      "bytes": 492384,
+      "sha256": "e89349a10a5b9d89562ff46556ac4c5e8036d0b59b62a634058362c47001f73a",
+      "seam": {
+        "step": 0.014004,
+        "step_p95": 0.019366,
+        "edge_rms_dBFS": -25.205
+      },
+      "second_vorbis": {
+        "step": 0.013447,
+        "step_p95": 0.019157,
+        "edge_rms_dBFS": -25.206,
+        "offset_samples": [
+          0,
+          0
+        ]
+      }
+    },
+    "BruchGlocke.wav": {
+      "rms_dBFS": -19.459,
+      "true_peak_dBTP": -4.128,
+      "mono_loss_dB": -1.782,
+      "frames": 232000,
+      "bytes": 928044,
+      "sha256": "22b5d69af5a19f710afcbef01d011bd140eadd627b58cb3ef4fed9c47d7f8353"
+    },
+    "BruchFund.wav": {
+      "rms_dBFS": -19.285,
+      "true_peak_dBTP": -4.531,
+      "mono_loss_dB": -1.77,
+      "frames": 56960,
+      "bytes": 227884,
+      "sha256": "d2c27888e773941c8db9b6111e8fcd5c845cfdc38f8b1da558060287a641d546"
+    },
+    "BruchPanzer.wav": {
+      "rms_dBFS": -21.211,
+      "true_peak_dBTP": -3.264,
+      "mono_loss_dB": -0.696,
+      "frames": 35840,
+      "bytes": 143404,
+      "sha256": "3a59153977e96a0c9c0e7fd07d25cbabb0f0f84d8c8fd78b817f4772d039b6c3"
+    },
+    "BruchSchmiede.wav": {
+      "rms_dBFS": -20.848,
+      "true_peak_dBTP": -3.365,
+      "mono_loss_dB": -0.744,
+      "frames": 78720,
+      "bytes": 314924,
+      "sha256": "0b3d06fdfa3027da9dfc12f87471304121e6e6ddedc59bf2494b6915ceea17b4"
+    },
+    "BruchHirsch.wav": {
+      "rms_dBFS": -17.164,
+      "true_peak_dBTP": -3.576,
+      "mono_loss_dB": -1.376,
+      "frames": 137920,
+      "bytes": 551724,
+      "sha256": "a82a27caf38b694b46f118c776c090c2f5d035bc1eba276105841925f832f9d3"
+    },
+    "BruchEchse.wav": {
+      "rms_dBFS": -17.5,
+      "true_peak_dBTP": -3.576,
+      "mono_loss_dB": -0.601,
+      "frames": 84160,
+      "bytes": 336684,
+      "sha256": "746cc6a076429e07fd79ab7e9a4638a4d824ce6884610eb85a0a7d87a86c0d60"
+    },
+    "BruchFluegel.wav": {
+      "rms_dBFS": -18.243,
+      "true_peak_dBTP": -3.743,
+      "mono_loss_dB": -1.084,
+      "frames": 90880,
+      "bytes": 363564,
+      "sha256": "ab819b6e15e63a96f4f86d35635d6fdba5afd9907855d232163f8d43797abd74"
+    }
+  },
+  "mix": {
+    "Erkundung": {
+      "default": {
+        "rms_dBFS": -24.697,
+        "true_peak_dBTP": -11.871,
+        "mono_loss_dB": -1.941
+      },
+      "max": {
+        "rms_dBFS": -21.844,
+        "true_peak_dBTP": -9.018,
+        "mono_loss_dB": -1.941
+      },
+      "worst_480s_dBTP": -8.587,
+      "worst_480s_default_dBTP": -11.44
+    },
+    "Jagd": {
+      "default": {
+        "rms_dBFS": -23.722,
+        "true_peak_dBTP": -9.038,
+        "mono_loss_dB": -1.773
+      },
+      "max": {
+        "rms_dBFS": -20.869,
+        "true_peak_dBTP": -6.184,
+        "mono_loss_dB": -1.773
+      },
+      "worst_480s_dBTP": -5.949,
+      "worst_480s_default_dBTP": -8.802
+    },
+    "Krone": {
+      "default": {
+        "rms_dBFS": -22.349,
+        "true_peak_dBTP": -7.333,
+        "mono_loss_dB": -1.605
+      },
+      "max": {
+        "rms_dBFS": -19.495,
+        "true_peak_dBTP": -4.48,
+        "mono_loss_dB": -1.605
+      },
+      "worst_480s_dBTP": -4.291,
+      "worst_480s_default_dBTP": -7.145
+    }
+  },
+  "cycle_s": 480.0,
+  "asset_bytes": 7823284,
+  "transitions": {
+    "rms_dBFS": -21.005,
+    "true_peak_dBTP": -5.969,
+    "mono_loss_dB": -1.739,
+    "floor_250ms_dBFS": -25.571,
+    "cursor_delta_samples": 0,
+    "scheduled_seconds": [
+      3.0,
+      9.0,
+      15.75,
+      24.75
+    ],
+    "loop_boundary_s": 24
+  },
+  "sequence_max": {
+    "rms_dBFS": -19.062,
+    "true_peak_dBTP": -2.777,
+    "mono_loss_dB": -1.548
+  },
+  "sequence_default": {
+    "rms_dBFS": -21.915,
+    "true_peak_dBTP": -5.63,
+    "mono_loss_dB": -1.548
+  }
+}

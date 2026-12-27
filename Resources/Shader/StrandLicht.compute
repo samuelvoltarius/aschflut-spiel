@@ -1,0 +1,28 @@
+#pragma kernel Licht
+#pragma require inlineraytracing
+#include "UnityRayQuery.cginc"
+#include "Kurven.cginc"
+RWStructuredBuffer<float4> _Reflexe;
+RaytracingAccelerationStructure _Saal;
+uint _Zahl;
+float4x4 _Matrix;
+float3 _Sonne,_Auge;
+float visible(float3 p,float3 direction){
+ RayDesc d;d.Origin=p;d.Direction=direction;d.TMin=.003;d.TMax=12.;
+ const uint flags=RAY_FLAG_FORCE_OPAQUE|RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH;
+ UnityRayQuery<flags> hit;
+ hit.TraceRayInline(_Saal,RAY_FLAG_NONE,255,d);
+ while(hit.Proceed()){}
+ return hit.CommittedStatus()==COMMITTED_TRIANGLE_HIT?.21:1.;
+}
+[numthreads(64,1,1)]
+void Licht(uint3 idx:SV_DispatchThreadID){
+ uint id=idx.x;if(id>=_Zahl)return;
+ uint k=id*135;
+ float3 p=mul(_Matrix,float4(lokal(haarMM(id,32)),1.)).xyz;
+ float3 T=normalize(mul((float3x3)_Matrix,lokal(haarMM(id,33))-lokal(haarMM(id,31))));
+ float3 V=normalize(_Auge-p);
+ float3 N=normalize(V-T*dot(V,T));
+ float3 R=reflect(-V,N);
+ _Reflexe[id]=float4(visible(p,_Sonne),visible(p,R),0.,0.);
+}

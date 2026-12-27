@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block titel %}Adresse bestätigen: Aschflut{% endblock %}
+{% block inhalt %}<h1>Adresse bestätigen</h1>{{ b.allgemein(nein) }}{% if gueltig %}<p class="vorspann">Ein Klick fehlt noch, dann ist dein Konto bereit.</p>{% call b.form(pfad,'formular') %}<button class="haupt">Adresse bestätigen</button>{% endcall %}{% else %}<p class="vorspann">Dieser Link ist abgelaufen oder schon benutzt.</p><a class="knopf" href="/anmelden">Anmelden</a> <a class="knopf" href="/registrieren">Neuen Link anfordern</a>{% endif %}{% endblock %}

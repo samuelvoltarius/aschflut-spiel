@@ -1,0 +1,41 @@
+{
+ "records": [
+  {
+   "id": 9,
+   "name": "Glühende Fährte",
+   "place": "Kohlenwald",
+   "lead": "Lies die Spur am Kohlenwald. Bring 3 Glutschuppen von Glutwild zurück: am Fundort 3 Schmelzherzen, bei Vesper ein Armreif.",
+   "out": "Die Köhlerglut brennt wieder.",
+   "effect": "Wahl: 3 Schmelzherzen oder Armreif",
+   "chapter": "Glockenbruch",
+   "hue": "#dfb775",
+   "line": "",
+   "tile": 0
+  },
+  {
+   "id": 10,
+   "name": "Gebrochene Schwinge",
+   "place": "Wisperhain",
+   "lead": "Eine Schwinge aus Nebel liegt im Wisperhain. Bring 2 Nebelfedern und ein Fläschchen: am Fundort 3 Gischtperlen, bei Vesper Stiefel.",
+   "out": "Die Schwinge ist versorgt.",
+   "effect": "Wahl: 3 Gischtperlen oder Stiefel",
+   "chapter": "Glockenbruch",
+   "hue": "#dfb775",
+   "line": "",
+   "tile": 1
+  },
+  {
+   "id": 11,
+   "name": "Der verbogene Klöppel",
+   "place": "Das stumme Tor",
+   "lead": "Lies die Spur am stummen Tor. Vesper richtet den Klöppel gegen 2 Sichelhorn; häng ihn danach am Tor ein.",
+   "out": "Das stumme Tor klingt wieder.",
+   "effect": "Gewand und 2 Kronensplitter",
+   "chapter": "Glockenbruch",
+   "hue": "#dfb775",
+   "line": "",
+   "tile": 2
+  }
+ ],
+ "lines": []
+}

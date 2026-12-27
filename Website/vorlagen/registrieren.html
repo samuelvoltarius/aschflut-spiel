@@ -1,0 +1,5 @@
+{% extends 'grund.html' %}
+{% block titel %}Konto anlegen: Aschflut{% endblock %}
+{% block inhalt %}<h1>Konto anlegen</h1><p class="vorspann">Mit dem Konto siehst du deine Figuren, räumst ihr Lager auf und handelst im Auktionshaus.</p>{{ b.allgemein(nein) }}
+{% call b.form('/registrieren','formular') %}{{ b.feld('mail','E-Mail','email',f.get('mail',''),'Nur für Bestätigung und Kennwort.',nein,'required autocomplete="email" maxlength="200"') }}{{ b.feld('kennwort','Kennwort','password','','Mindestens zehn Zeichen, am besten mehrere Wörter.',nein,'required autocomplete="new-password" minlength="10" maxlength="200"') }}<button class="haupt">Konto anlegen</button>{% endcall %}
+<br><p>Schon ein Konto? <a href="/anmelden">Anmelden</a></p>{% endblock %}

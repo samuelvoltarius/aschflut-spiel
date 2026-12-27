@@ -1,0 +1,303 @@
+#pragma kernel Geflecht
+#pragma kernel Tropfpunkt
+#pragma kernel Null
+#pragma kernel Bewegung
+#pragma kernel Offen
+#pragma kernel Schlaufe
+#pragma target 5.0
+#include "Kurven.cginc"
+
+// One position per knot and per fibre. Never overwrite a sampled neighbour.
+// The prediction is separate so that constrained positions of this substep
+// only become visible to adjacent strands at the start of the next one.
+StructuredBuffer<float4> _Alt;
+StructuredBuffer<uint> _Kamm;
+RWStructuredBuffer<float4> _Probe;
+RWStructuredBuffer<float4> _Neu;
+RWStructuredBuffer<float4> _Start;
+uint _Zahl,_Knoten;
+int _Brille;
+float4 _Zeit;        // substep, clock, moisture, ratio to last step
+float4 _Wind;        // air, ice
+float3 _Schwere,_Schub,_X,_Y,_Z,_HandL,_HandR,_ArmL,_ArmR,_Nacken,_Wirbel;
+float4 _Buegel[15];
+
+[numthreads(128,1,1)]
+void Null(uint3 t:SV_DispatchThreadID){
+ if(t.x>=_Knoten)return;
+ _Neu[t.x]=0;_Start[t.x]=0;
+}
+float3 begrenze(float3 v,float d){
+ return v*min(1.,d*rsqrt(dot(v,v)+1.e-10));
+}
+float3 aussen(float3 p,float3 c,float3 rad){
+ float3 v=(p-c)/rad;
+ return p+(p-c)*max(0.,rsqrt(max(1.e-8,dot(v,v)))-1.);
+}
+float3 schiene(float3 p,float3 a,float3 b,float r){
+ float3 e=b-a;
+ float3 d=p-a-e*saturate(dot(p-a,e)/max(1.e-7,dot(e,e)));
+ return p+d*max(0.,r*rsqrt(max(1.e-8,dot(d,d)))-1.);
+}
+float3 kontakt(float3 v,float3 a,float3 b){
+ float3 d=v+a-b;
+ return d*(sqrt(dot(v,v)/max(1.e-8,dot(d,d)))-1.);
+}
+float3 biegung(float3 p,float seite){
+ if(p.z>140.||p.z<.1||p.y< -16.||p.y>31.||abs(abs(p.x)-71.)>14.)return p;
+ float3 result=0;
+ float tiefe=0;
+ float4 a=_Buegel[0];
+ float3 s=float3(abs(p.x),p.y,p.z);
+ [loop]for(uint j=1;j<15;j++){
+   float4 b=_Buegel[j];float3 v=b.xyz-a.xyz;
+   float f=saturate(dot(s-a.xyz,v)/max(1.e-6,dot(v,v)));
+   float4 hit=lerp(a,b,f);
+   float3 d=s-hit.xyz;float l=length(d),m=hit.w+.54-l;
+   if(m>tiefe){result=l>.01?d*(m/l):float3(0.,0.,-m);tiefe=m;}
+   a=b;
+ }
+ return p+float3(seite*result.x,result.yz);
+}
+[numthreads(128,1,1)]
+void Bewegung(uint3 t:SV_DispatchThreadID){
+ uint h=t.x;if(h>=_Knoten)return;
+ bool lose=h>=_Gebunden*9;
+ uint q=lose?h-_Gebunden*9:h;
+ uint endK=lose?16u:8u,stepK=lose?4u:8u;
+ uint id=lose?_Gebunden+q/17u:q/9u;
+ uint j=lose?q%17u:q%9u;
+ if(j==0||(!lose&&j==8)){_Probe[h]=0.;return;}
+ float f=(float)j/endK;
+ uint k=id*135, z=j*stepK;
+ float3 p=bindMM(k,z);
+ float4 sig=signatur(k);float seed=sig.x,seed2=frac(sig.x*36.9571+sig.z*1.63);
+ float flexsign=f16tof32(_Kurven[k+6+2*z]>>16);
+ float flex=abs(flexsign);
+ float dt=_Zeit.x,tau=_Zeit.y,nass=_Zeit.z,ice=_Wind.w*nass;
+ float gain=lose?smoothstep(0.,.728,f):smoothstep(.0,.394,min(f,1.-f));
+ float3 a=_Ketten[h].xyz;
+ float3 vel=(a-_Alt[h].xyz)*_Zeit.w;
+ float3 links=_Ketten[h-1].xyz;
+ float3 rechts=j==endK?a:_Ketten[h+1].xyz;
+ float phase=seed*6.283+tau*(2.61+seed2*1.713)+f*2.44;
+ float gust=.69+.246*sin(tau*2.71+p.x*.018+p.y*.037)+.15*cos(phase);
+ float3 force=_Wind.xyz*gust+_Schwere*(lose?.393:.13);
+ force+=_Schub+_X*(p.x*.001)+_Y*((p.y-24.)*.001)+_Z*((p.z-26.)*.001);
+ force+=length(_Wind.xyz)*float3(sin(phase*1.018),sin(phase),cos(phase*1.27))*(.064+.146*seed);
+ force=lerp(force,force*.423+_Schwere*.436,nass);
+ // Dry rest shape already includes gravity. Added water weighs down a hanging lock.
+ force.y-=nass*(lose?1.86:.32);
+ float damp=(lose?6.7+5.73*seed2:17.127+12.58*seed)+11.*nass+17.*ice;
+ float stiff=(lose?79.+(1.-f)*(191.+122.*seed):503.+1355.*(1.-flex)+175.*seed)*(1.+2.13*ice);
+ float3 next=(a+vel*exp(-dt*damp)+dt*dt*1000.*gain*force*flex)/(1.+stiff*dt*dt);
+ float weight=saturate(74.*dt);
+ float3 grad=kontakt(p-bindMM(k,z-stepK),a,links);
+ if(j!=endK)grad+=kontakt(p-bindMM(k,z+stepK),a,rechts);
+ next+=weight*((.5*(links+rechts)-a)*(lose?.243:.343)+grad*(lose?.334:.213));
+ uint meta=_Kamm[h];
+ if(lose){
+   uint n=_Gebunden+(meta>>16);
+   uint v=wurzel(n)+j;
+   float3 off=_Ketten[v].xyz;
+   float3 diff=bindMM(n*135,z)+off-p-a;
+   float dist=length(diff);
+   float3 nv=(off-_Alt[v].xyz)*_Zeit.w;
+   next+=(1.-smoothstep(.35,2.38+1.17*nass,dist))*(nv-vel)*(.129+.057*nass);
+   next-=diff*max(0.,.082/max(.001,dist)-1.)*.23;
+ }
+ float bound=lose?flex*gain*lerp(13.,35.,f):gain*flex*(8.31+seed*3.47);
+ next=begrenze(next,bound);
+ if(lose&&f>.138){
+   float3 c=p+next;
+   float side=c.x>=0.?1.:-1.;
+   c=aussen(c,float3(0.,31.,28.),float3(77.8,98.,106.8));
+   c=aussen(c,float3(0.,-13.,62.),float3(69.7,76.,66.3));
+   c=aussen(c,float3(0.,-87.,9.),float3(48.7,59.,50.2));
+   c=aussen(c,float3(76.4*side,-8.,27.),float3(11.9,32.1,19.7));
+   c=aussen(c,_HandL,float3(35.,34.,32.));
+   c=aussen(c,_HandR,float3(35.,34.,32.));
+   if(c.y< -64.){
+     c=schiene(c,_ArmL,_ArmR,64.);
+     c=schiene(c,_Nacken,_Wirbel,84.);
+   }
+   if(_Brille!=0){
+    float bar=75.-4.*saturate((c.z-33.)/74.)-5.*saturate((c.z-107.)/24.);
+    float slide=sign(flexsign);
+    float nearArm=smoothstep(7.,31.,c.z)*(1.-smoothstep(127.,138.,c.z))*
+      (1.-smoothstep(11.7,30.,abs(c.y-(23.5-6.1*saturate((c.z-33.)/78.)))));
+    c.x+=nearArm*slide*side*clamp(3.86-slide*(abs(c.x)-bar),0.,10.);
+    c=biegung(c,side);
+   }
+   next=begrenze(lerp(next,c-p,smoothstep(.138,.341,f)*.939),bound+3.);
+ }
+ if(!lose&&_Brille!=0)next=begrenze(next,f16tof32(meta)*.814);
+ _Probe[h]=float4(next,1.);
+}
+
+// From the clamped root trace sixteen inextensible segments. The limit
+// balls grow monotonically, hence the previous displacement remains a
+// feasible backup if the next contact is exactly tangent to a circle.
+[numthreads(64,1,1)]
+void Offen(uint3 t:SV_DispatchThreadID){
+ uint id=t.x+_Gebunden;if(id>=_Zahl)return;
+ uint k=id*135,base=wurzel(id);
+ float3 a=bindMM(k,0),prev=0;
+ _Neu[base]=0.;
+ [loop]for(uint u=1;u<=16;u++){
+   float3 b=bindMM(k,u*4);
+   float3 v=b-a;
+   float3 dest=v+(_Probe[base+u].xyz-prev);
+   float radius=length(v);
+   float3 r=dot(dest,dest)<.000001?v:dest*(radius*rsqrt(max(1.e-10,dot(dest,dest))));
+   float cap=_Brille!=0?f16tof32(_Kamm[base+u]):48.;
+   float3 rel=v-prev,delta=r-rel;
+   if(dot(delta,delta)>cap*cap){
+     float dist=length(rel);
+     float c=(dist*dist+radius*radius-cap*cap)/max(.00001,2.*dist*radius);
+     float3 n=rel/max(.0001,dist);
+     float3 tangent=r-n*dot(r,n);
+     if(c>=.999999||abs(c)>1.||dist<.0001||dot(tangent,tangent)<.000001)r=v;
+     else r=radius*(n*c+normalize(tangent)*sqrt(max(0.,1.-c*c)));
+   }
+   // Accumulate the offset instead of world positions. Near a tangent
+   // single precision can overrun a tiny travel cap by several ULPs.
+   prev=begrenze(prev+(r-v),cap);a=b;
+   _Neu[base+u]=float4(prev,0.);
+ }
+}
+// Joint projection for a fibre whose two ends are fixed in the groom.
+// C = current length minus rest length for each link, J its gradient.
+// Solve (J W J^T + epsilon I) lambda = C by a tridiagonal LDL^T pass.
+// Re-evaluate the tangent on the deformed arc after every correction.
+[numthreads(64,1,1)]
+void Schlaufe(uint3 tid:SV_DispatchThreadID){
+ uint id=tid.x;if(id>=_Gebunden)return;
+ uint k=id*135,base=id*9;
+ float3 v[9],d[9],axis[9];
+ float w[9],r[9],rest[9],c[9],diag[9],low[9],h[9];
+ w[0]=0.;d[0]=0.;
+ float3 p=bindMM(k,0);
+ [unroll]for(int j=1;j<=8;j++){
+    float3 q=bindMM(k,j*8);
+    v[j]=q-p;p=q;rest[j]=length(v[j]);
+    r[j]=_Brille!=0?f16tof32(_Kamm[base+j]):9.;
+    w[j]=j==8?0.:min(1.,r[j]*(.54+.12*r[j]));
+    d[j]=j==8?0.:_Probe[base+j].xyz;
+ }
+ [loop]for(int z=0;z<11;z++){
+   float err=0.;
+   [unroll]for(int glied=1;glied<=8;glied++){
+     float3 b=v[glied]+d[glied]-d[glied-1];
+     float len=max(.00001,length(b));
+     axis[glied]=b/len;
+     c[glied]=len-rest[glied];diag[glied]=w[glied]+w[glied-1]+.000043;
+     if(glied>1){
+       float edge=w[glied-1]*dot(axis[glied-1],axis[glied]);
+       low[glied]=edge/diag[glied-1];
+       diag[glied]-=edge*low[glied];
+       c[glied]+=low[glied]*c[glied-1];
+     }
+     err=max(err,abs(c[glied]));
+   }
+   if(z>=2&&err<.00008)break;
+   h[8]=c[8]/diag[8];
+   [unroll]for(int rueck=7;rueck>=1;rueck--){
+      h[rueck]=c[rueck]/diag[rueck]+low[rueck+1]*h[rueck+1];
+      d[rueck]+=w[rueck]*(axis[rueck+1]*h[rueck+1]-axis[rueck]*h[rueck]);
+      d[rueck]=begrenze(d[rueck],r[rueck]);
+   }
+ }
+ // A strand wedged between two contact caps can leave the linear
+ // system with too few free coordinates. Restrict its displacement
+ // along the continuous path back to rest. For cap u in [0,1] the
+ // squared-length error equals u*(2v·delta + u*|delta|²).
+ float limitRatio=1.;
+ [unroll]for(int checkID=1;checkID<=8;checkID++){
+   float3 change=d[checkID]-d[checkID-1];
+   float lin=2.*dot(v[checkID],change);
+   float square=dot(change,change);
+   float tol=.0039*max(0.,2.*rest[checkID]-.0039);
+   if(abs(lin+square)>tol)
+     limitRatio=min(limitRatio,tol/max(.000001,abs(lin)+square));
+ }
+ // Limit only the arcs crossing a cap. Recheck all links on them to
+ // preserve the bound where the two terms formerly cancelled.
+ if(limitRatio<1.){
+   [unroll]for(int fixID=1;fixID<=8;fixID++){
+      float3 wK=d[fixID]-d[fixID-1];
+      float span=.0039*max(0.,2.*rest[fixID]-.0039);
+      limitRatio=min(limitRatio,span/max(.000001,2.*abs(dot(v[fixID],wK))+dot(wK,wK)));
+   }
+ }
+ [unroll]for(int ziel=0;ziel<=8;ziel++)_Neu[base+ziel]=float4(d[ziel]*limitRatio,0.);
+}
+
+// Short readback of representative tips. Use the same strand, displacement
+// field, level of singeing and local head frame as the raster pass.
+int _LoseSchicht;
+float4 _Versengt;
+RWStructuredBuffer<float4> _Enden;
+[numthreads(8,1,1)]
+void Tropfpunkt(uint a:SV_DispatchThreadID) {
+ uint grenze=min(_Zahl, (uint)abs(_LoseSchicht));
+ bool hinten=(a>=4 && _LoseSchicht>0 && grenze<_Zahl);
+ uint von=hinten?grenze:_Gebunden;
+ uint n=max(1u,(uint)((float)((hinten?_Zahl:grenze)-von)*(hinten?.14:.29)));
+ float3 fund=0;float best=1.e7;
+ [loop] for(uint j=0;j<48;j++){
+    uint id=von+(j*673u+a*79u)%max(n,1u);
+    uint k=id*135;
+    float seed=signatur(k).x;
+    float3 start=bindMM(k,0);
+    float3 ende=bindMM(k,57);
+    float side=smoothstep(-6.,6.,hinten?ende.x+3.:start.x);
+    float schade=lerp(_Versengt.y,_Versengt.x,side);
+    float hit=smoothstep(.011,.231,schade+.073*(seed-.5));
+    float impact=hinten?.94:.647*smoothstep(-57.,63.,-start.z+.344*abs(start.x));
+    float strength=hit*impact*(.32+.68*smoothstep(.0,.841,schade));
+    uint endAt=(uint)clamp(63.-64.*strength*(.303+.381*frac(15.15*seed)),8.,63.);
+    float3 p=haarMM(id,endAt);
+    float abw=abs((a%2==0?1.:-1.)*(hinten?52.:79.)-p.x);
+    float preis=p.y+abw*.65+(hinten?0.:max(0.,-p.z)*1.3);
+    if(preis<best){best=preis;fund=p;}
+ }
+ _Enden[a]=float4(lokal(fund),1.);
+}
+
+
+// Preserve lengths and offsets within the dressed tail when gravity pulls
+// the whole bundle away from the back. Frame rotation varies along the arc.
+float4 _Geflecht[16];
+[numthreads(64,1,1)]
+void Geflecht(uint3 t:SV_DispatchThreadID){
+ uint id=t.x;
+ if(id>=_Zahl)return;
+ uint base=wurzel(id),k=id*135;
+ if(_Kurven[k+4]!=3u){
+    uint count=id<_Gebunden?9:17;
+    [loop]for(uint q=0;q<count;q++)_Probe[base+q]=_Ketten[base+q];
+    return;
+ }
+ float3 last=bindMM(k,0);
+ float3 start=last;
+ _Probe[base]=0;
+ [loop]for(uint j=1;j<=16;j++){
+    float3 rest=bindMM(k,j*4);
+    float3 knot=rest+_Ketten[base+j].xyz;
+    float3 axis=knot-last;
+    float4 a=_Geflecht[j-1];
+    float3 d=axis+2.*cross(a.xyz,cross(a.xyz,axis)+a.w*axis);
+    float3 p=start+d;
+    float3 candidate=schiene(p,_Nacken,_Wirbel,84.);
+    candidate=schiene(candidate,_ArmL,_ArmR,64.);
+    candidate=aussen(candidate,_HandL,float3(36.,35.,34.));
+    candidate=aussen(candidate,_HandR,float3(36.,35.,34.));
+    candidate=aussen(candidate,float3(0.,31.,28.),float3(79.,100.,107.));
+    float3 r=lerp(p,candidate,smoothstep(.0008,.045,dot(a.xyz,a.xyz)))-start;
+    float length2=dot(r,r);
+    start+=length2<=1.e-10?d:r*sqrt(dot(axis,axis)/max(1.e-10,length2));
+    last=knot;
+    _Probe[base+j]=float4(start-rest,0.);
+ }
+}

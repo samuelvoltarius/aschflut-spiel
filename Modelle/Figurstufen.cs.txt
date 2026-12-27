@@ -1,0 +1,30 @@
+// Editor-Skript: nach Assets/Aschflut/Editor/Figurstufen.cs kopieren und mit -executeMethod Figurstufenbau.Alle starten.
+// Umgebung: ASCHFLUT_NETZE = Ordner mit *.netz (Spiel mit --figurnetze), ASCHFLUT_STUFEN = Zielordner (Resources/Stufen).
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEditor;
+using System;
+using System.IO;
+public static class Figurstufenbau {
+ public static void Alle(){
+  string von=Environment.GetEnvironmentVariable("ASCHFLUT_NETZE"),nach=Environment.GetEnvironmentVariable("ASCHFLUT_STUFEN");
+  Directory.CreateDirectory(nach);
+  foreach(var pfad in Directory.GetFiles(von,"*.netz")){
+   using var b=new BinaryReader(File.OpenRead(pfad));string name=b.ReadString();int n=b.ReadInt32(),teile=b.ReadInt32();
+   var v=new Vector3[n];var q=new Vector3[n];var uv=new Vector2[n];
+   for(int i=0;i<n;i++){v[i]=new Vector3(b.ReadSingle(),b.ReadSingle(),b.ReadSingle());q[i]=new Vector3(b.ReadSingle(),b.ReadSingle(),b.ReadSingle());uv[i]=new Vector2(b.ReadSingle(),b.ReadSingle());}
+   var m=new Mesh{name=name,indexFormat=IndexFormat.UInt32,vertices=v,normals=q,uv=uv,subMeshCount=teile};
+   for(int j=0;j<teile;j++){var t=new int[b.ReadInt32()];for(int i=0;i<t.Length;i++)t[i]=b.ReadInt32();m.SetTriangles(t,j,false);}
+   // Nur jede zweite Stufe: je Schritt bleibt rund ein Viertel der Dreiecke.
+   MeshLodUtility.GenerateMeshLods(m,MeshLodUtility.LodGenerationFlags.DiscardOddLevels,3);
+   int stufen=m.lodCount-1;string s="";
+   if(stufen<1){Debug.Log("[Aschflut] Stufen "+Path.GetFileName(pfad)+" "+name+": keine");continue;}
+   using var w=new BinaryWriter(File.Create(Path.Combine(nach,Path.GetFileNameWithoutExtension(pfad)+".bytes")));w.Write(teile);w.Write(stufen);
+   for(int j=0;j<teile;j++)for(int k=1;k<=stufen;k++){var t=m.GetTriangles(j,k,true);w.Write(t.Length);foreach(int e in t)w.Write(e);}
+   for(int k=0;k<=stufen;k++){long z=0;for(int j=0;j<teile;j++)z+=m.GetIndexCount(j,k)/3;s+=" "+z;}
+   Debug.Log("[Aschflut] Stufen "+Path.GetFileNameWithoutExtension(pfad)+" "+name+":"+s);
+   UnityEngine.Object.DestroyImmediate(m);
+  }
+  Debug.Log("[Aschflut] Stufen fertig");
+ }
+}

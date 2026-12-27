@@ -1,0 +1,3 @@
+{% extends 'grund.html' %}
+{% block titel %}Serverstatus: Aschflut{% endblock %}
+{% block inhalt %}<h1>Serverstatus</h1>{% if lage %}<div class="meldung gut">{{ b.z('gut') }}<p>Der Spielserver antwortet.</p></div><dl class="angaben"><dt>Figuren im Spiel</dt><dd class="zahl">{{ lage.online }}</dd><dt>Laufende Auktionen</dt><dd class="zahl">{{ lage.auktionen }}</dd><dt>Geprüft</dt><dd>beim Laden dieser Seite</dd></dl>{% else %}<div class="meldung schlecht">{{ b.z('schlecht') }}<p>Der Spielserver antwortet nicht. Dein Konto erreichst du trotzdem, Figuren und Auktionen erst danach wieder.</p></div>{% endif %}{% endblock %}

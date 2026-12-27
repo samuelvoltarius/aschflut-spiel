@@ -1,0 +1,4 @@
+{% extends 'kontogrund.html' %}
+{% block titel %}Meine Auktionen: Aschflut{% endblock %}
+{% block inhalt %}<h1>Meine Auktionen</h1><h2>Meine Angebote</h2><br>{% if angebote %}<ul class="liste">{% for a in angebote %}{{ b.angebot(a) }}{% endfor %}</ul>{% else %}<div class="leer"><p>Du hast noch nichts eingestellt. Öffne eine Figur und wähle einen Gegenstand.</p><a class="knopf" href="/konto">Zu meinen Figuren</a></div>{% endif %}
+<div class="abschnitt"><h2>Meine Gebote</h2>{% if gebote %}<ul class="liste">{% for a in gebote %}{{ b.angebot(a) }}{% endfor %}</ul>{% else %}<div class="leer"><p>Du hast noch nicht geboten.</p><a class="knopf" href="/auktion">Zum Auktionshaus</a></div>{% endif %}</div>{% endblock %}

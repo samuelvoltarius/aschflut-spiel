@@ -1,0 +1,1300 @@
+{
+ "zones": [
+  {
+   "id": 0,
+   "name": "Die Schmiedewacht",
+   "detail": "Zuflucht",
+   "r": 14,
+   "h": 5.25,
+   "x": 0,
+   "z": 54
+  },
+  {
+   "id": 1,
+   "name": "Kohlenwald",
+   "detail": "Westweg",
+   "r": 14,
+   "h": 7.4,
+   "x": -32,
+   "z": 31
+  },
+  {
+   "id": 2,
+   "name": "Der rote Kessel",
+   "detail": "Schmelzwerk",
+   "r": 16.3,
+   "h": 10.45,
+   "x": -126,
+   "z": -25
+  },
+  {
+   "id": 3,
+   "name": "Wisperhain",
+   "detail": "Ostweg",
+   "r": 14.4,
+   "h": 2.4,
+   "x": 33,
+   "z": 32
+  },
+  {
+   "id": 4,
+   "name": "Sturmweiher",
+   "detail": "Nistplatz",
+   "r": 16,
+   "h": 1.1,
+   "x": 126,
+   "z": -25
+  },
+  {
+   "id": 5,
+   "name": "Pilgerstieg",
+   "detail": "Hochweg",
+   "r": 11,
+   "h": 10.4,
+   "x": 0,
+   "z": -39
+  },
+  {
+   "id": 6,
+   "name": "Krone des Bruchs",
+   "detail": "Glockenwarte",
+   "r": 17.4,
+   "h": 15.85,
+   "x": 3,
+   "z": -177
+  },
+  {
+   "id": 7,
+   "name": "Köhlerlager",
+   "detail": "Versteck",
+   "r": 10.3,
+   "h": 8.52,
+   "x": -96,
+   "z": 52
+  },
+  {
+   "id": 8,
+   "name": "Das versunkene Wehr",
+   "detail": "Versteck",
+   "r": 11.4,
+   "h": 1.02,
+   "x": 96,
+   "z": 62
+  },
+  {
+   "id": 9,
+   "name": "Schwarzer Hammer",
+   "detail": "Erzpfad",
+   "r": 12,
+   "h": 8.47,
+   "x": -78,
+   "z": 12
+  },
+  {
+   "id": 10,
+   "name": "Windmühle",
+   "detail": "Uferpfad",
+   "r": 12,
+   "h": 2.03,
+   "x": 80,
+   "z": 14
+  },
+  {
+   "id": 11,
+   "name": "Bogenlicht",
+   "detail": "Aquädukt",
+   "r": 12,
+   "h": 4.35,
+   "x": 0,
+   "z": 24
+  },
+  {
+   "id": 12,
+   "name": "Das stumme Tor",
+   "detail": "Pass",
+   "r": 11.1,
+   "h": 6.64,
+   "x": 0,
+   "z": -8
+  },
+  {
+   "id": 13,
+   "name": "Hundewacht",
+   "detail": "Steinbruch",
+   "r": 9,
+   "h": 8.67,
+   "x": -58,
+   "z": -26
+  },
+  {
+   "id": 14,
+   "name": "Moosstufen",
+   "detail": "Quellen",
+   "r": 9,
+   "h": 4.35,
+   "x": 58,
+   "z": -26
+  },
+  {
+   "id": 15,
+   "name": "Brandspur",
+   "detail": "Kehre",
+   "r": 9.3,
+   "h": 6.63,
+   "x": -21,
+   "z": 51
+  },
+  {
+   "id": 16,
+   "name": "Die alten Pfähle",
+   "detail": "Kehre",
+   "r": 9.7,
+   "h": 3.54,
+   "x": 21,
+   "z": 51
+  },
+  {
+   "id": 17,
+   "name": "Scherbenfurt",
+   "detail": "Unterführung",
+   "r": 8.3,
+   "h": 4.35,
+   "x": 0,
+   "z": 6
+  },
+  {
+   "id": 18,
+   "name": "Wolfszahn",
+   "detail": "Westgrat",
+   "r": 7.5,
+   "h": 12.95,
+   "x": -55,
+   "z": -105
+  },
+  {
+   "id": 19,
+   "name": "Der hohe Bogen",
+   "detail": "Ostgrat",
+   "r": 7.6,
+   "h": 12.82,
+   "x": 61,
+   "z": -110
+  },
+  {
+   "id": 20,
+   "name": "Rußkamm",
+   "detail": "Grat",
+   "r": 8.5,
+   "h": 12.2,
+   "x": -130,
+   "z": 22
+  },
+  {
+   "id": 21,
+   "name": "Aschenkanzel",
+   "detail": "Aussicht",
+   "r": 7,
+   "h": 13.6,
+   "x": -132,
+   "z": 72
+  },
+  {
+   "id": 22,
+   "name": "Kohlenmeiler",
+   "detail": "Brandplatz",
+   "r": 8,
+   "h": 6.4,
+   "x": -60,
+   "z": 88
+  },
+  {
+   "id": 23,
+   "name": "Nebelsteg",
+   "detail": "Seeweg",
+   "r": 7.5,
+   "h": 1.9,
+   "x": 48,
+   "z": 10
+  },
+  {
+   "id": 24,
+   "name": "Reiherinsel",
+   "detail": "Furt",
+   "r": 8,
+   "h": 1.45,
+   "x": 96,
+   "z": -6
+  },
+  {
+   "id": 25,
+   "name": "Schilfhain",
+   "detail": "Ufer",
+   "r": 8,
+   "h": 1.2,
+   "x": 128,
+   "z": 92
+  },
+  {
+   "id": 26,
+   "name": "Stauwerk",
+   "detail": "Ruine",
+   "r": 8,
+   "h": 3.1,
+   "x": 40,
+   "z": 82
+  },
+  {
+   "id": 27,
+   "name": "Mittlere Klamm",
+   "detail": "Schlucht",
+   "r": 8,
+   "h": 12.6,
+   "x": 2,
+   "z": -108
+  },
+  {
+   "id": 28,
+   "name": "Nordwindkanzel",
+   "detail": "Aussicht",
+   "r": 7.5,
+   "h": 15.2,
+   "x": -95,
+   "z": -145
+  },
+  {
+   "id": 29,
+   "name": "Glutgrat",
+   "detail": "Grat",
+   "r": 8,
+   "h": 14.2,
+   "x": -45,
+   "z": -148
+  },
+  {
+   "id": 30,
+   "name": "Spaltenbrücke",
+   "detail": "Brücke",
+   "r": 8,
+   "h": 14.6,
+   "x": 60,
+   "z": -150
+  },
+  {
+   "id": 31,
+   "name": "Fernblick",
+   "detail": "Aussicht",
+   "r": 7,
+   "h": 16.5,
+   "x": 106,
+   "z": -135
+  }
+ ],
+ "roads": [
+  {
+   "from": 0,
+   "to": 15,
+   "r": 7
+  },
+  {
+   "from": 15,
+   "to": 1,
+   "r": 6.5
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "r": 5.1
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "r": 4.25
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "r": 6.3
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "r": 6.8
+  },
+  {
+   "from": 2,
+   "to": 13,
+   "r": 4.95
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "r": 7.3
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "r": 5.1
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "r": 4.75
+  },
+  {
+   "from": 0,
+   "to": 16,
+   "r": 7
+  },
+  {
+   "from": 16,
+   "to": 3,
+   "r": 6.45
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "r": 4.6
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "r": 4.25
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "r": 6.65
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "r": 6.38
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "r": 4.81
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "r": 6.5
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "r": 4.8
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "r": 4.84
+  },
+  {
+   "from": 0,
+   "to": 11,
+   "r": 6
+  },
+  {
+   "from": 11,
+   "to": 17,
+   "r": 5.1
+  },
+  {
+   "from": 17,
+   "to": 12,
+   "r": 5.1
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "r": 4.62
+  },
+  {
+   "from": 5,
+   "to": 18,
+   "r": 4.73
+  },
+  {
+   "from": 5,
+   "to": 19,
+   "r": 4.5
+  },
+  {
+   "from": 18,
+   "to": 6,
+   "r": 4.8
+  },
+  {
+   "from": 19,
+   "to": 6,
+   "r": 4.7
+  },
+  {
+   "from": 7,
+   "to": 20,
+   "r": 4.4
+  },
+  {
+   "from": 20,
+   "to": 2,
+   "r": 4.2
+  },
+  {
+   "from": 7,
+   "to": 21,
+   "r": 3.8
+  },
+  {
+   "from": 15,
+   "to": 22,
+   "r": 4.2
+  },
+  {
+   "from": 17,
+   "to": 23,
+   "r": 4.6
+  },
+  {
+   "from": 3,
+   "to": 23,
+   "r": 4.5
+  },
+  {
+   "from": 23,
+   "to": 10,
+   "r": 4.8
+  },
+  {
+   "from": 10,
+   "to": 24,
+   "r": 4.2
+  },
+  {
+   "from": 24,
+   "to": 4,
+   "r": 4.2
+  },
+  {
+   "from": 8,
+   "to": 25,
+   "r": 4.2
+  },
+  {
+   "from": 16,
+   "to": 26,
+   "r": 4.2
+  },
+  {
+   "from": 5,
+   "to": 27,
+   "r": 4.6
+  },
+  {
+   "from": 27,
+   "to": 6,
+   "r": 4.6
+  },
+  {
+   "from": 18,
+   "to": 29,
+   "r": 4.4
+  },
+  {
+   "from": 29,
+   "to": 6,
+   "r": 4.6
+  },
+  {
+   "from": 18,
+   "to": 28,
+   "r": 3.8
+  },
+  {
+   "from": 19,
+   "to": 30,
+   "r": 4.4
+  },
+  {
+   "from": 30,
+   "to": 6,
+   "r": 4.6
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "r": 3.8
+  }
+ ],
+ "obstacles": [],
+ "shrines": [
+  {
+   "id": 0,
+   "name": "Funkenamboss",
+   "action": "Schmieden",
+   "x": -4.65,
+   "z": 52.26
+  },
+  {
+   "id": 1,
+   "name": "Quellstein",
+   "action": "Vorräte auffüllen",
+   "x": 4.84,
+   "z": 53.42
+  },
+  {
+   "id": 2,
+   "name": "Das stumme Tor",
+   "action": "Inschrift lesen",
+   "x": 0,
+   "z": -20.88
+  },
+  {
+   "id": 3,
+   "name": "Köhlertruhe",
+   "action": "Öffnen",
+   "x": -97.25,
+   "z": 50.64
+  },
+  {
+   "id": 4,
+   "name": "Wehrtruhe",
+   "action": "Öffnen",
+   "x": 96.24,
+   "z": 60.94
+  },
+  {
+   "id": 5,
+   "name": "Jägertasche",
+   "action": "Vorräte nehmen",
+   "x": 1.82,
+   "z": 55.25
+  },
+  {
+   "id": 6,
+   "name": "Runenstein",
+   "action": "Runen verteilen",
+   "x": 7.36,
+   "z": 48.37
+  },
+  {
+   "id": 7,
+   "name": "Flutglocke",
+   "action": "Jagd wiederholen",
+   "x": -7.42,
+   "z": 48.16
+  },
+  {
+   "id": 8,
+   "name": "Vesper",
+   "action": "Sprechen",
+   "x": -1.56,
+   "z": 53.48
+  },
+  {
+   "id": 9,
+   "name": "Glühende Fährte",
+   "action": "Spur lesen",
+   "x": -24.8,
+   "z": 43.68
+  },
+  {
+   "id": 10,
+   "name": "Gebrochene Schwinge",
+   "action": "Spur lesen",
+   "x": 24.84,
+   "z": 43.35
+  },
+  {
+   "id": 11,
+   "name": "Der verbogene Klöppel",
+   "action": "Untersuchen",
+   "x": 0.86,
+   "z": -14.5
+  },
+  {
+   "id": 12,
+   "name": "Sterneneisen",
+   "action": "Erz lösen",
+   "x": -31.27,
+   "z": 34.61
+  },
+  {
+   "id": 13,
+   "name": "Honigharz",
+   "action": "Fäden sammeln",
+   "x": 31.27,
+   "z": 34.61
+  },
+  {
+   "id": 14,
+   "name": "Sterneneisen",
+   "action": "Erz lösen",
+   "x": -81.88,
+   "z": 9.88
+  },
+  {
+   "id": 15,
+   "name": "Honigharz",
+   "action": "Fäden sammeln",
+   "x": 78.62,
+   "z": 11.41
+  },
+  {
+   "id": 16,
+   "name": "Honigharz",
+   "action": "Fäden sammeln",
+   "x": -89.84,
+   "z": 50.11
+  },
+  {
+   "id": 17,
+   "name": "Sterneneisen",
+   "action": "Erz lösen",
+   "x": 91.2,
+   "z": 60.43
+  },
+  {
+   "id": 18,
+   "name": "Sterneneisen",
+   "action": "Erz lösen",
+   "x": -3.82,
+   "z": 24.07
+  },
+  {
+   "id": 19,
+   "name": "Honigharz",
+   "action": "Fäden sammeln",
+   "x": 3.82,
+   "z": 24.07
+  },
+  {
+   "id": 20,
+   "name": "Sterneneisen",
+   "action": "Erz lösen",
+   "x": -58.3,
+   "z": -104.4
+  },
+  {
+   "id": 21,
+   "name": "Honigharz",
+   "action": "Fäden sammeln",
+   "x": 63.41,
+   "z": -109.93
+  },
+  {
+   "id": 22,
+   "name": "Hangseil West",
+   "action": "Zur Schmiedewacht",
+   "x": -116.83,
+   "z": -30.8
+  },
+  {
+   "id": 23,
+   "name": "Hangseil Ost",
+   "action": "Zur Schmiedewacht",
+   "x": 116.43,
+   "z": -30.41
+  },
+  {
+   "id": 24,
+   "name": "Gipfelseil",
+   "action": "Zur Schmiedewacht",
+   "x": 5.44,
+   "z": -188.7
+  }
+ ],
+ "bosses": [
+  {
+   "id": 0,
+   "zone": 2,
+   "name": "Glutpanzer",
+   "title": "Der schwarze Schmelzer",
+   "lore": "Unter seinen Schuppen glüht das Erz der alten Öfen. Vor dem Ansturm hebt er den Kamm.",
+   "c": 16744766
+  },
+  {
+   "id": 1,
+   "zone": 4,
+   "name": "Nebelflügel",
+   "title": "Stimme der Gischt",
+   "lore": "Die Schwingen ziehen Wasser aus dem See. Das Auge des Wirbels bleibt ruhig.",
+   "c": 6020595
+  },
+  {
+   "id": 2,
+   "zone": 6,
+   "name": "Kronenhirsch",
+   "title": "Hüter der gebrochenen Glocke",
+   "lore": "Seit der Klöppel fehlt, ruft die Glocke mit seiner Stimme. Im Geweih glimmen die Funken der Gießerei.",
+   "c": 16763235
+  }
+ ],
+ "monsters": [
+  {
+   "k": 0,
+   "name": "Funkenmolch",
+   "c": 16747585,
+   "hp": 53,
+   "damage": 10,
+   "speed": 3.1,
+   "radius": 0.42,
+   "top": 0.9
+  },
+  {
+   "k": 1,
+   "name": "Glutspeier",
+   "c": 16735535,
+   "hp": 60,
+   "damage": 13,
+   "speed": 2.05,
+   "radius": 0.47,
+   "top": 1.08
+  },
+  {
+   "k": 2,
+   "name": "Kammwache",
+   "c": 14442793,
+   "hp": 112,
+   "damage": 16,
+   "speed": 1.83,
+   "radius": 0.69,
+   "top": 1.43
+  },
+  {
+   "k": 3,
+   "name": "Nebelgleiter",
+   "c": 7333867,
+   "hp": 46,
+   "damage": 9,
+   "speed": 3.8,
+   "radius": 0.46,
+   "top": 1.11
+  },
+  {
+   "k": 4,
+   "name": "Regenfalk",
+   "c": 7265023,
+   "hp": 62,
+   "damage": 12,
+   "speed": 2.45,
+   "radius": 0.49,
+   "top": 1.26
+  },
+  {
+   "k": 5,
+   "name": "Wogenreiher",
+   "c": 5293548,
+   "hp": 109,
+   "damage": 15,
+   "speed": 2.06,
+   "radius": 0.72,
+   "top": 1.75
+  },
+  {
+   "k": 6,
+   "name": "Sichelbock",
+   "c": 16756035,
+   "hp": 71,
+   "damage": 13,
+   "speed": 3.34,
+   "radius": 0.51,
+   "top": 1.67
+  },
+  {
+   "k": 7,
+   "name": "Glanzhorn",
+   "c": 16765033,
+   "hp": 85,
+   "damage": 14,
+   "speed": 2.83,
+   "radius": 0.55,
+   "top": 1.86
+  },
+  {
+   "k": 8,
+   "name": "Gratwächter",
+   "c": 16760166,
+   "hp": 138,
+   "damage": 20,
+   "speed": 2.47,
+   "radius": 0.74,
+   "top": 2.34
+  },
+  {
+   "k": 9,
+   "name": "Glutpanzer",
+   "c": 16744766,
+   "hp": 415,
+   "damage": 19,
+   "speed": 2.45,
+   "radius": 1.35,
+   "top": 2.7
+  },
+  {
+   "k": 10,
+   "name": "Nebelflügel",
+   "c": 6020595,
+   "hp": 387,
+   "damage": 17,
+   "speed": 2.87,
+   "radius": 1.3,
+   "top": 3.0
+  },
+  {
+   "k": 11,
+   "name": "Kronenhirsch",
+   "c": 16763235,
+   "hp": 1036,
+   "damage": 22,
+   "speed": 3.09,
+   "radius": 1.55,
+   "top": 4.8
+  }
+ ],
+ "spawn": [
+  {
+   "k": 0,
+   "zone": 1,
+   "elite": false,
+   "x": -30.8,
+   "z": 33
+  },
+  {
+   "k": 0,
+   "zone": 1,
+   "elite": false,
+   "x": -33.7,
+   "z": 28.84
+  },
+  {
+   "k": 1,
+   "zone": 1,
+   "elite": false,
+   "x": -28.4,
+   "z": 26.2
+  },
+  {
+   "k": 2,
+   "zone": 1,
+   "elite": false,
+   "x": -38.8,
+   "z": 31.8
+  },
+  {
+   "k": 9,
+   "zone": 2,
+   "elite": false,
+   "x": -127,
+   "z": -26.8
+  },
+  {
+   "k": 3,
+   "zone": 3,
+   "elite": false,
+   "x": 31,
+   "z": 35.6
+  },
+  {
+   "k": 3,
+   "zone": 3,
+   "elite": false,
+   "x": 35.66,
+   "z": 30.74
+  },
+  {
+   "k": 4,
+   "zone": 3,
+   "elite": false,
+   "x": 28.2,
+   "z": 28.7
+  },
+  {
+   "k": 5,
+   "zone": 3,
+   "elite": false,
+   "x": 39.8,
+   "z": 34
+  },
+  {
+   "k": 10,
+   "zone": 4,
+   "elite": false,
+   "x": 128,
+   "z": -26
+  },
+  {
+   "k": 6,
+   "zone": 5,
+   "elite": false,
+   "x": -1.6,
+   "z": -38
+  },
+  {
+   "k": 7,
+   "zone": 5,
+   "elite": false,
+   "x": 3.2,
+   "z": -43
+  },
+  {
+   "k": 11,
+   "zone": 6,
+   "elite": false,
+   "x": 3,
+   "z": -179.6
+  },
+  {
+   "k": 2,
+   "zone": 7,
+   "elite": true,
+   "x": -96,
+   "z": 53
+  },
+  {
+   "k": 1,
+   "zone": 7,
+   "elite": false,
+   "x": -92.37,
+   "z": 48.46
+  },
+  {
+   "k": 5,
+   "zone": 8,
+   "elite": true,
+   "x": 96,
+   "z": 62
+  },
+  {
+   "k": 4,
+   "zone": 8,
+   "elite": false,
+   "x": 94,
+   "z": 67
+  },
+  {
+   "k": 0,
+   "zone": 9,
+   "elite": false,
+   "x": -75.89,
+   "z": 16
+  },
+  {
+   "k": 1,
+   "zone": 9,
+   "elite": false,
+   "x": -81.52,
+   "z": 10
+  },
+  {
+   "k": 2,
+   "zone": 9,
+   "elite": false,
+   "x": -73.36,
+   "z": 9.2
+  },
+  {
+   "k": 3,
+   "zone": 10,
+   "elite": false,
+   "x": 77.88,
+   "z": 17
+  },
+  {
+   "k": 4,
+   "zone": 10,
+   "elite": false,
+   "x": 83.36,
+   "z": 11.9
+  },
+  {
+   "k": 5,
+   "zone": 10,
+   "elite": false,
+   "x": 78.12,
+   "z": 10.46
+  },
+  {
+   "k": 0,
+   "zone": 13,
+   "elite": false,
+   "x": -56.2,
+   "z": -24.3
+  },
+  {
+   "k": 1,
+   "zone": 13,
+   "elite": false,
+   "x": -59,
+   "z": -29.45
+  },
+  {
+   "k": 3,
+   "zone": 14,
+   "elite": false,
+   "x": 58,
+   "z": -26
+  },
+  {
+   "k": 4,
+   "zone": 14,
+   "elite": false,
+   "x": 56.12,
+   "z": -22.46
+  },
+  {
+   "k": 6,
+   "zone": 17,
+   "elite": false,
+   "x": 2.0,
+   "z": 4.0
+  },
+  {
+   "k": 7,
+   "zone": 17,
+   "elite": false,
+   "x": -2.61,
+   "z": 7.33
+  },
+  {
+   "k": 8,
+   "zone": 18,
+   "elite": true,
+   "x": -55,
+   "z": -104.32
+  },
+  {
+   "k": 6,
+   "zone": 19,
+   "elite": false,
+   "x": 62.0,
+   "z": -109.0
+  },
+  {
+   "k": 7,
+   "zone": 19,
+   "elite": false,
+   "x": 58.59,
+   "z": -112
+  },
+  {
+   "k": 2,
+   "zone": 20,
+   "elite": true,
+   "x": -128.5,
+   "z": 23
+  },
+  {
+   "k": 1,
+   "zone": 20,
+   "elite": false,
+   "x": -132.6,
+   "z": 20.8
+  },
+  {
+   "k": 8,
+   "zone": 21,
+   "elite": true,
+   "x": -132,
+   "z": 72.8
+  },
+  {
+   "k": 7,
+   "zone": 21,
+   "elite": false,
+   "x": -134.4,
+   "z": 70.2
+  },
+  {
+   "k": 0,
+   "zone": 22,
+   "elite": false,
+   "x": -58.2,
+   "z": 89.2
+  },
+  {
+   "k": 0,
+   "zone": 22,
+   "elite": false,
+   "x": -62,
+   "z": 86.4
+  },
+  {
+   "k": 1,
+   "zone": 22,
+   "elite": false,
+   "x": -60,
+   "z": 91
+  },
+  {
+   "k": 3,
+   "zone": 23,
+   "elite": false,
+   "x": 46,
+   "z": 11.5
+  },
+  {
+   "k": 3,
+   "zone": 23,
+   "elite": false,
+   "x": 50.5,
+   "z": 8.5
+  },
+  {
+   "k": 4,
+   "zone": 23,
+   "elite": false,
+   "x": 48,
+   "z": 13.4
+  },
+  {
+   "k": 5,
+   "zone": 24,
+   "elite": true,
+   "x": 96,
+   "z": -6
+  },
+  {
+   "k": 4,
+   "zone": 24,
+   "elite": false,
+   "x": 98.5,
+   "z": -8
+  },
+  {
+   "k": 3,
+   "zone": 25,
+   "elite": false,
+   "x": 129.5,
+   "z": 93.5
+  },
+  {
+   "k": 4,
+   "zone": 25,
+   "elite": false,
+   "x": 126,
+   "z": 90
+  },
+  {
+   "k": 5,
+   "zone": 25,
+   "elite": false,
+   "x": 131,
+   "z": 92.5
+  },
+  {
+   "k": 0,
+   "zone": 26,
+   "elite": false,
+   "x": 41,
+   "z": 80.5
+  },
+  {
+   "k": 4,
+   "zone": 26,
+   "elite": false,
+   "x": 38,
+   "z": 84.5
+  },
+  {
+   "k": 7,
+   "zone": 27,
+   "elite": false,
+   "x": 0,
+   "z": -107
+  },
+  {
+   "k": 6,
+   "zone": 27,
+   "elite": false,
+   "x": 4.8,
+   "z": -110
+  },
+  {
+   "k": 7,
+   "zone": 27,
+   "elite": false,
+   "x": 2,
+   "z": -104.8
+  },
+  {
+   "k": 8,
+   "zone": 28,
+   "elite": true,
+   "x": -95,
+   "z": -144.2
+  },
+  {
+   "k": 6,
+   "zone": 28,
+   "elite": false,
+   "x": -92.5,
+   "z": -147
+  },
+  {
+   "k": 2,
+   "zone": 29,
+   "elite": false,
+   "x": -45,
+   "z": -146.8
+  },
+  {
+   "k": 1,
+   "zone": 29,
+   "elite": false,
+   "x": -47.6,
+   "z": -149.5
+  },
+  {
+   "k": 0,
+   "zone": 29,
+   "elite": false,
+   "x": -42.2,
+   "z": -150
+  },
+  {
+   "k": 7,
+   "zone": 30,
+   "elite": false,
+   "x": 61.5,
+   "z": -148
+  },
+  {
+   "k": 6,
+   "zone": 30,
+   "elite": false,
+   "x": 57.6,
+   "z": -151.4
+  },
+  {
+   "k": 7,
+   "zone": 30,
+   "elite": false,
+   "x": 60,
+   "z": -153.2
+  },
+  {
+   "k": 6,
+   "zone": 31,
+   "elite": false,
+   "x": 107.2,
+   "z": -134
+  },
+  {
+   "k": 7,
+   "zone": 31,
+   "elite": false,
+   "x": 104,
+   "z": -136.2
+  }
+ ],
+ "altar": {
+  "x": 0,
+  "z": 57.66
+ },
+ "elites": [
+  "Schlackenfürst",
+  "Die weiße Flut",
+  "Hüter des Grats"
+ ]
+}

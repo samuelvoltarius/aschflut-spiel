@@ -1,0 +1,12 @@
+{% extends 'grund.html' %}
+{% block titel %}Die Welt von Aschflut{% endblock %}
+{% block inhalt %}<h1>Schwarzes Wasser voller Asche</h1>
+<p class="vorspann">Die Aschflut kommt nachts. Sie nimmt Menschen und ganze Orte mit und löscht die Erinnerung an sie.</p>
+{{ b.bild(bilder.KOPF, eilig=True) }}
+<div class="fliess"><h2>Die Gerufenen</h2><p>Wen eine Glocke beim Namen ruft, den gibt das Wasser zurück. Diese Zurückgekehrten heißen die Gerufenen. Jeder Spieler ist einer davon, und niemand ist der einzige.</p><p>Gerufene erwachen am Ufer und wissen nicht mehr, wer sie sind. Stirbt ein Gerufener, holt ihn die Glocke wieder.</p>
+<h2>Die Flut kommt wieder</h2><p>Es gibt kein festes Ende. Jede Runde läuft gleich ab, geht aber anders aus. So ist der Kreislauf geplant:</p></div><br>
+<ul class="liste stand">{% for n,t in inhalte.FLUT %}<li><strong>{{ n }}</strong><span>{{ t }}</span></li>{% endfor %}</ul>
+<div class="fliess"><h2>Der Glockenbruch</h2><p>Hier beginnt das Spiel: rote Ahorne, alte Glocken, die Schmiedewacht mit ihren Handwerkern und ein Wald, in dem drei Leittiere leben. Der Kronenhirsch ist eines davon.</p>
+<h2>Gezeitenkloster und Sonnenhafen</h2><p>Über dem Kloster brennen die Wachfeuer vom Salzgrat. Am Sonnenhafen lesen die Leute Strom und Flut von den Molen.</p></div>
+<h2 class="abschnitt">Woher du kommst</h2><br><ul class="liste stand">{% for n,t in inhalte.HERKUNFT %}<li><strong>{{ n }}</strong><span>{{ t }}</span></li>{% endfor %}</ul>
+<div class="fliess"><h2>Dungeons und Raids <span class="leise">(geplant)</span></h2><p>Dungeons sind Orte, die die Flut verschluckt hat. Unten hört die Flutnacht nie auf. Raids sind die Quellen der Flut, und dort liegen die großen Antworten: Was treibt das Wasser an? Wer hat die Glocken verändert?</p></div>{% endblock %}

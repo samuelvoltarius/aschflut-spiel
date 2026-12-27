@@ -1,0 +1,1021 @@
+{
+  "fassung": 4,
+  "vorlagen": {
+    "frau": [
+      "Seraphine",
+      "Lyra",
+      "Aurelia",
+      "Grundkörper"
+    ],
+    "mann": [
+      "Falk",
+      "Jorin",
+      "Bram",
+      "Grundkörper"
+    ],
+    "formen": [
+      "V_Seraphine",
+      "V_Lyra",
+      "V_Aurelia",
+      "V_Falk",
+      "V_Jorin",
+      "V_Bram"
+    ]
+  },
+  "voelker": [
+    {
+      "name": "Mensch"
+    },
+    {
+      "name": "Zwerg"
+    },
+    {
+      "name": "Elf"
+    }
+  ],
+  "auswahl": [
+    {
+      "nr": 0,
+      "kennung": "Geschlecht",
+      "name": "Geschlecht",
+      "weg": "Teil",
+      "werte": [
+        "Frau",
+        "Mann"
+      ]
+    },
+    {
+      "nr": 1,
+      "kennung": "Volk",
+      "name": "Volk",
+      "weg": "Feld",
+      "werte": [
+        "Mensch",
+        "Zwerg",
+        "Elf"
+      ]
+    },
+    {
+      "nr": 2,
+      "kennung": "Vorlage",
+      "name": "Vorlage",
+      "weg": "Form",
+      "werte": [
+        "Kopf 1",
+        "Kopf 2",
+        "Kopf 3",
+        "Grundkörper"
+      ]
+    },
+    {
+      "nr": 3,
+      "kennung": "Haut",
+      "name": "Hautton",
+      "weg": "Haut",
+      "werte": [
+        "Vorlage",
+        "Porzellan",
+        "Hell",
+        "Oliv",
+        "Bronze",
+        "Umbra",
+        "Ebenholz"
+      ]
+    },
+    {
+      "nr": 4,
+      "kennung": "Haar",
+      "name": "Haarfarbe",
+      "weg": "Haut",
+      "werte": [
+        "Vorlage",
+        "Schwarz",
+        "Kastanie",
+        "Kupfer",
+        "Honig",
+        "Asche",
+        "Silber"
+      ]
+    },
+    {
+      "nr": 5,
+      "kennung": "Auge",
+      "name": "Augenfarbe",
+      "weg": "Haut",
+      "werte": [
+        "Vorlage",
+        "Haselnuss",
+        "Bernstein",
+        "Moosgrün",
+        "Seeblau",
+        "Grau",
+        "Violett"
+      ]
+    },
+    {
+      "nr": 6,
+      "kennung": "Frisur",
+      "name": "Frisur",
+      "weg": "Teil",
+      "werte": [
+        "Vorlage",
+        "Halboffen",
+        "Hochgesteckt",
+        "Geflochten"
+      ]
+    },
+    {
+      "nr": 7,
+      "kennung": "Schnitt",
+      "name": "Haarschnitt",
+      "weg": "Teil",
+      "werte": [
+        "Volles Haar",
+        "Geheimratsecken",
+        "Haarkranz",
+        "Kahl"
+      ]
+    },
+    {
+      "nr": 8,
+      "kennung": "Bart",
+      "name": "Bart",
+      "weg": "Teil",
+      "werte": [
+        "Vorlage",
+        "Ohne Kinnbart",
+        "Kinnbart",
+        "Langer Bart"
+      ]
+    },
+    {
+      "nr": 9,
+      "kennung": "Narbe",
+      "name": "Narbe",
+      "weg": "Haut",
+      "werte": [
+        "Keine",
+        "Wange links",
+        "Braue rechts",
+        "Kinn",
+        "Nasenrücken"
+      ]
+    },
+    {
+      "nr": 10,
+      "kennung": "Tracht",
+      "name": "Tracht",
+      "weg": "Teil",
+      "werte": [
+        "Vorlage",
+        "Nachtviolett",
+        "Tiefblau",
+        "Sand",
+        "Weinrot",
+        "Tannengrün",
+        "Schieferblau",
+        "Aschgrau"
+      ]
+    },
+    {
+      "nr": 11,
+      "kennung": "Stimme",
+      "name": "Stimme",
+      "weg": "Ton",
+      "werte": [
+        "Stimme 1",
+        "Stimme 2",
+        "Stimme 3"
+      ]
+    },
+    {
+      "nr": 12,
+      "kennung": "Zeichen",
+      "name": "Gesichtszeichen",
+      "weg": "Haut",
+      "werte": [
+        "Keines",
+        "Augenband",
+        "Wangenzüge",
+        "Kinnlinien",
+        "Stirnsichel",
+        "Flutwellen",
+        "Punktreihe"
+      ]
+    },
+    {
+      "nr": 13,
+      "kennung": "Zeichenton",
+      "name": "Farbe des Zeichens",
+      "weg": "Haut",
+      "werte": [
+        "Asche",
+        "Krapp",
+        "Indigo",
+        "Kalk",
+        "Kupfer"
+      ]
+    },
+    {
+      "nr": 14,
+      "kennung": "Merkmal",
+      "name": "Merkmal des Volkes",
+      "weg": "Haut",
+      "werte": [
+        "Keines",
+        "Merkmal 1",
+        "Merkmal 2",
+        "Merkmal 3"
+      ]
+    },
+    {
+      "nr": 15,
+      "kennung": "Ohr",
+      "name": "Ohrschmuck",
+      "weg": "Teil",
+      "werte": [
+        "Vorlage",
+        "Ohne",
+        "Stecker",
+        "Ringe",
+        "Tropfen"
+      ]
+    },
+    {
+      "nr": 16,
+      "kennung": "Stirn",
+      "name": "Stirnschmuck",
+      "weg": "Teil",
+      "werte": [
+        "Ohne",
+        "Stirnreif",
+        "Reif mit Stein",
+        "Lederband"
+      ]
+    },
+    {
+      "nr": 17,
+      "kennung": "Metall",
+      "name": "Metall",
+      "weg": "Teil",
+      "werte": [
+        "Gold",
+        "Silber",
+        "Bronze",
+        "Eisen"
+      ]
+    },
+    {
+      "nr": 18,
+      "kennung": "Haltung",
+      "name": "Haltung",
+      "weg": "Haltung",
+      "werte": [
+        "Vorlage",
+        "Aufrecht",
+        "Stolz",
+        "Lässig",
+        "Gebeugt"
+      ]
+    },
+    {
+      "nr": 19,
+      "kennung": "ArmLinks",
+      "name": "Linker Arm in Ruhe",
+      "weg": "Haltung",
+      "werte": [
+        "Hängt",
+        "Gürtel",
+        "Hüfte",
+        "Rücken",
+        "Bauch"
+      ]
+    },
+    {
+      "nr": 20,
+      "kennung": "ArmRechts",
+      "name": "Rechter Arm in Ruhe",
+      "weg": "Haltung",
+      "werte": [
+        "Hängt",
+        "Gürtel",
+        "Hüfte",
+        "Rücken",
+        "Bauch"
+      ]
+    },
+    {
+      "nr": 21,
+      "kennung": "LeereHand",
+      "name": "Leere Hand",
+      "weg": "Haltung",
+      "werte": [
+        "Nein",
+        "Ja"
+      ]
+    }
+  ],
+  "werte": [
+    {
+      "nr": 0,
+      "kennung": "Statur",
+      "name": "Statur",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Brust 8,5 %, Taille 12,5 %, Hüfte 9,5 %, Glieder 9 %, Hals 7 %, Schulter 2,5 %, Hände 2 %",
+      "formen": []
+    },
+    {
+      "nr": 1,
+      "kennung": "Muskeln",
+      "name": "Muskulatur",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Brust 5 %, Schulter 4 %, Oberarm 10 %, Schenkel 6,5 %, Hals 7 %, Taille -2,5 %",
+      "formen": []
+    },
+    {
+      "nr": 2,
+      "kennung": "Kopf",
+      "name": "Kopfgröße",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Kopf 6 %",
+      "formen": []
+    },
+    {
+      "nr": 3,
+      "kennung": "Halslaenge",
+      "name": "Halslänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Hals 16 % Länge, Zwerg nach unten 5,6 %",
+      "formen": []
+    },
+    {
+      "nr": 4,
+      "kennung": "Halsdicke",
+      "name": "Halsdicke",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Hals 12 % Umfang",
+      "formen": []
+    },
+    {
+      "nr": 5,
+      "kennung": "Schultern",
+      "name": "Schulterbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Schulterbreite 7,5 %",
+      "formen": []
+    },
+    {
+      "nr": 6,
+      "kennung": "Brustkorb",
+      "name": "Brustkorb",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Brust 7,5 %",
+      "formen": []
+    },
+    {
+      "nr": 7,
+      "kennung": "Rumpf",
+      "name": "Rumpflänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Rumpf 5,5 %",
+      "formen": []
+    },
+    {
+      "nr": 8,
+      "kennung": "Taille",
+      "name": "Taille",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Taille 9,5 %",
+      "formen": []
+    },
+    {
+      "nr": 9,
+      "kennung": "Huefte",
+      "name": "Hüfte",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Hüfte 8 %",
+      "formen": []
+    },
+    {
+      "nr": 10,
+      "kennung": "Armlaenge",
+      "name": "Armlänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Arm 5,5 %",
+      "formen": []
+    },
+    {
+      "nr": 11,
+      "kennung": "Beinlaenge",
+      "name": "Beinlänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Bein 6,5 %",
+      "formen": []
+    },
+    {
+      "nr": 12,
+      "kennung": "Haende",
+      "name": "Hände",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Hände 9 %",
+      "formen": []
+    },
+    {
+      "nr": 13,
+      "kennung": "Fuesse",
+      "name": "Füße",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "Füße 8,5 %",
+      "formen": []
+    },
+    {
+      "nr": 14,
+      "kennung": "Armumfang",
+      "name": "Armumfang",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Oberarm 12 %, Unterarm 9,6 %",
+      "formen": []
+    },
+    {
+      "nr": 15,
+      "kennung": "Beinumfang",
+      "name": "Beinumfang",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Schenkel 10 %, Wade 8 %",
+      "formen": []
+    },
+    {
+      "nr": 16,
+      "kennung": "Stirnhoehe",
+      "name": "Stirnhöhe",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Stirn 6 mm hoch",
+      "formen": []
+    },
+    {
+      "nr": 17,
+      "kennung": "Stirnbreite",
+      "name": "Stirnbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Schläfe 4 mm nach außen je Seite",
+      "formen": []
+    },
+    {
+      "nr": 18,
+      "kennung": "Wangenknochen",
+      "name": "Wangenknochen",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Wangenknochen 3,6 mm außen, 1,2 mm hoch, 2,2 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 19,
+      "kennung": "Wangen",
+      "name": "Wangen",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Wange 4 mm außen, 2,4 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 20,
+      "kennung": "Kiefer",
+      "name": "Kieferbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Kieferwinkel 6 mm nach außen je Seite",
+      "formen": []
+    },
+    {
+      "nr": 21,
+      "kennung": "Kinnlaenge",
+      "name": "Kinnlänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Kinn 6 mm nach unten, 1,2 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 22,
+      "kennung": "Kinnbreite",
+      "name": "Kinnbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Kinn 17 % breiter",
+      "formen": []
+    },
+    {
+      "nr": 23,
+      "kennung": "Ohren",
+      "name": "Ohrengröße",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Ohr 17 % größer",
+      "formen": []
+    },
+    {
+      "nr": 24,
+      "kennung": "Augengroesse",
+      "name": "Augengröße",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Auge 13 % größer",
+      "formen": []
+    },
+    {
+      "nr": 25,
+      "kennung": "Augentiefe",
+      "name": "Augentiefe",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Auge 2,3 mm zurück",
+      "formen": []
+    },
+    {
+      "nr": 26,
+      "kennung": "Augenabstand",
+      "name": "Augenabstand",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Auge 2,3 mm nach außen je Seite",
+      "formen": []
+    },
+    {
+      "nr": 27,
+      "kennung": "Augenneigung",
+      "name": "Augenneigung",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Auge 0,13 rad gedreht, außen hoch",
+      "formen": []
+    },
+    {
+      "nr": 28,
+      "kennung": "Lider",
+      "name": "Lider",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Oberlid 1,7 mm hoch",
+      "formen": []
+    },
+    {
+      "nr": 29,
+      "kennung": "Brauen",
+      "name": "Brauenhöhe",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Braue 3,2 mm hoch",
+      "formen": []
+    },
+    {
+      "nr": 30,
+      "kennung": "Nasenruecken",
+      "name": "Nasenrücken",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Nasenrücken 3,2 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 31,
+      "kennung": "Nasenbreite",
+      "name": "Nasenbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Nase 22 % breiter",
+      "formen": []
+    },
+    {
+      "nr": 32,
+      "kennung": "Nasenlaenge",
+      "name": "Nasenlänge",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Nase 3,6 mm nach unten, 1,6 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 33,
+      "kennung": "Nasenspitze",
+      "name": "Nasenspitze",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Nasenspitze 2,4 mm hoch, 1,3 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 34,
+      "kennung": "Nasenfluegel",
+      "name": "Nasenflügel",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Nasenflügel 2,2 mm nach außen je Seite",
+      "formen": []
+    },
+    {
+      "nr": 35,
+      "kennung": "Mundbreite",
+      "name": "Mundbreite",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Mund 17 % breiter",
+      "formen": []
+    },
+    {
+      "nr": 36,
+      "kennung": "Lippenform",
+      "name": "Lippenform",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Oberlippenbogen 1,5 mm hoch, 0,5 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 37,
+      "kennung": "Lippen",
+      "name": "Lippenfülle",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Lippen 24 % höher, 1,7 mm vor",
+      "formen": []
+    },
+    {
+      "nr": 38,
+      "kennung": "Mundwinkel",
+      "name": "Mundwinkel",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Mundwinkel 2,4 mm hoch",
+      "formen": []
+    },
+    {
+      "nr": 39,
+      "kennung": "Ohrspitzen",
+      "name": "Ohrspitzen",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "nur Elf: Ohrspitze 22 bis 52 mm",
+      "formen": []
+    },
+    {
+      "nr": 40,
+      "kennung": "Groesse",
+      "name": "Körpergröße",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Laenge",
+      "voll": "ganze Figur 4,5 %",
+      "formen": []
+    },
+    {
+      "nr": 41,
+      "kennung": "Sprossen",
+      "name": "Sommersprossen",
+      "einheit": "Anteil",
+      "von": 0,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Haut",
+      "voll": "volle Dichte",
+      "formen": []
+    },
+    {
+      "nr": 42,
+      "kennung": "Stimmlage",
+      "name": "Stimmlage",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Ton",
+      "voll": "12 % höher",
+      "formen": []
+    },
+    {
+      "nr": 43,
+      "kennung": "Jahre",
+      "name": "Alter",
+      "einheit": "Jahre",
+      "von": 20,
+      "bis": 80,
+      "ruhe": 28,
+      "weg": "Form",
+      "voll": "bis 28 glatt, ab 72 volle Falten, Flecken und matte Haut",
+      "formen": [
+        "Alter"
+      ]
+    },
+    {
+      "nr": 44,
+      "kennung": "Fuelle",
+      "name": "Leibesfülle",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Feld",
+      "voll": "Taille 17 %, Hüfte 9 %, Brust 8 %, Oberarm 8 %, Schenkel 7 %, Hals 6 %",
+      "formen": []
+    },
+    {
+      "nr": 45,
+      "kennung": "Miene",
+      "name": "Ruhegesicht",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Form",
+      "voll": "Mundwinkel in Ruhe gehoben, unter 0 gesenkt",
+      "formen": [
+        "R_Miene_mehr",
+        "R_Miene_weniger"
+      ]
+    },
+    {
+      "nr": 46,
+      "kennung": "BraueInnen",
+      "name": "Braue innen",
+      "einheit": "mm",
+      "von": -4,
+      "bis": 4,
+      "ruhe": 0,
+      "weg": "Form",
+      "voll": "innen gehoben",
+      "formen": [
+        "R_BraueInnen_mehr",
+        "R_BraueInnen_weniger"
+      ]
+    },
+    {
+      "nr": 47,
+      "kennung": "BraueMitte",
+      "name": "Braue Mitte",
+      "einheit": "mm",
+      "von": -4,
+      "bis": 4,
+      "ruhe": 0,
+      "weg": "Form",
+      "voll": "Mitte gehoben",
+      "formen": [
+        "R_BraueMitte_mehr",
+        "R_BraueMitte_weniger"
+      ]
+    },
+    {
+      "nr": 48,
+      "kennung": "BraueAussen",
+      "name": "Braue außen",
+      "einheit": "mm",
+      "von": -4,
+      "bis": 4,
+      "ruhe": 0,
+      "weg": "Form",
+      "voll": "außen gehoben",
+      "formen": [
+        "R_BraueAussen_mehr",
+        "R_BraueAussen_weniger"
+      ]
+    },
+    {
+      "nr": 49,
+      "kennung": "BraueSchief",
+      "name": "Braue ungleich",
+      "einheit": "mm",
+      "von": -3,
+      "bis": 3,
+      "ruhe": 0,
+      "weg": "Form",
+      "voll": "links höher als rechts",
+      "formen": [
+        "R_BraueSchief_mehr",
+        "R_BraueSchief_weniger"
+      ]
+    },
+    {
+      "nr": 50,
+      "kennung": "Ruecken",
+      "name": "Rücken",
+      "einheit": "Grad",
+      "von": -5,
+      "bis": 25,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "vorgebeugt",
+      "formen": []
+    },
+    {
+      "nr": 51,
+      "kennung": "Kopfvor",
+      "name": "Kopf vor",
+      "einheit": "cm",
+      "von": 0,
+      "bis": 8,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "vor den Schultern",
+      "formen": []
+    },
+    {
+      "nr": 52,
+      "kennung": "Stand",
+      "name": "Fußabstand",
+      "einheit": "Faktor",
+      "von": 0.5,
+      "bis": 1.4,
+      "ruhe": 1,
+      "weg": "Haltung",
+      "voll": "mal Grundfigur",
+      "formen": []
+    },
+    {
+      "nr": 53,
+      "kennung": "Standbein",
+      "name": "Standbein",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "Gewicht rechts, unter 0 links; Becken schiebt und kippt mit",
+      "formen": []
+    },
+    {
+      "nr": 54,
+      "kennung": "Schritt",
+      "name": "Schritt",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "rechter Fuß vor dem linken, unter 0 dahinter",
+      "formen": []
+    },
+    {
+      "nr": 55,
+      "kennung": "Kopfneigung",
+      "name": "Kopfneigung",
+      "einheit": "Grad",
+      "von": -10,
+      "bis": 10,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "zur rechten Schulter, unter 0 zur linken",
+      "formen": []
+    },
+    {
+      "nr": 56,
+      "kennung": "Schulterfall",
+      "name": "Hängende Schultern",
+      "einheit": "Anteil",
+      "von": -1,
+      "bis": 1,
+      "ruhe": 0,
+      "weg": "Haltung",
+      "voll": "hängend, unter 0 hochgezogen",
+      "formen": []
+    }
+  ]
+}

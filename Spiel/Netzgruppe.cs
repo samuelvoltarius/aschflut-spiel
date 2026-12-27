@@ -1,0 +1,21 @@
+using System;using System.Collections.Generic;using UnityEngine;using static Aschflut.Druck;
+namespace Aschflut {public partial class Ablauf {
+ [Serializable] sealed class GruppenMitglied {public int id,hp,maxhp;public string name,rolle;public float x,z;[NonSerialized]public int raum;}
+ [Serializable] sealed class GruppenAnsicht {public int online,leiter,einladung,von;public string vonName,beute;public float rest;public GruppenMitglied[] mitglieder;}
+ GruppenAnsicht netzGruppe;float gruppenAblauf;
+ void NetzGruppeLoeschen(){netzGruppe=null;netzLose.Clear();gruppenAblauf=0;fahrt?.NetzgruppeSetzen(null);}
+ bool NetzIstGruppe(int id){if(id<=0||netzGruppe?.mitglieder==null)return false;foreach(var m in netzGruppe.mitglieder)if(m!=null&&m.id==id)return true;return false;}
+ bool NetzGruppeMeldung(string typ,string json){if(NetzBeuteMeldung(typ,json))return true;if(typ!="gruppe")return false;var g=JsonUtility.FromJson<GruppenAnsicht>(json);if(g==null||g.online<0||g.leiter<0||g.einladung<0||g.von<0||float.IsNaN(g.rest)||float.IsInfinity(g.rest)||g.mitglieder==null||g.mitglieder.Length>5)return true;var ids=new HashSet<int>();foreach(var m in g.mitglieder)if(m==null||m.id<=0||!ids.Add(m.id)||float.IsNaN(m.x)||float.IsInfinity(m.x)||float.IsNaN(m.z)||float.IsInfinity(m.z))return true;foreach(var m in g.mitglieder)m.raum=Netzraum.Verlege(ref m.x,ref m.z);netzGruppe=g;gruppenAblauf=Time.unscaledTime+Mathf.Clamp(g.rest,0,30);fahrt?.NetzgruppeSetzen(ids);return true;}
+ bool NetzGruppeEinladen(int id){var n=NetzZielFigur(id);if(n==null||n.art!="held"||id==weltprobeLeitung.Selbst||NetzIstGruppe(id)||Vector2.Distance(fahrt.p.ort,new Vector2(n.x,n.z))>15)return false;return NetzSende("gruppeEinladen","{\"typ\":\"gruppeEinladen\",\"ziel\":"+id+"}");}
+ bool NetzGruppeAntwort(bool annehmen){if(netzGruppe==null||netzGruppe.einladung<=0||Time.unscaledTime>=gruppenAblauf)return false;string typ=annehmen?"gruppeAnnehmen":"gruppeAblehnen";return NetzSende(typ,"{\"typ\":\""+typ+"\",\"einladung\":"+netzGruppe.einladung+"}");}
+ bool NetzGruppeVerlassen(){if(netzGruppe?.mitglieder==null||netzGruppe.mitglieder.Length==0)return false;return NetzSende("gruppeVerlassen","{\"typ\":\"gruppeVerlassen\"}");}
+ void NetzGruppeSeite(float x,float y){var g=netzGruppe;u.Wort("Gruppe · "+(g==null?"Spielerzahl wird geladen":g.online+" Spieler online"),x+30,y+74,14,Gold);int fr=FreundeOffen,gi=GildenOffen;
+ if(u.Knopf("Freunde"+(fr>0?" · "+fr:""),x+590,y+62,165,38,fr>0,true,1,14)){NetzFreundeOeffnen();return;}if(u.Knopf("Gilde"+(gi>0?" · "+gi:""),x+765,y+62,165,38,gi>0,true,1,14)){NetzGildeOeffnen();return;}
+ if(g==null){u.Wort("Warte auf Gruppenstand.",x+30,y+110,15,Grau);return;}int zeile=0;foreach(var m in g.mitglieder){string ab=NetzWoMitglied(m);string leader=m.id==g.leiter?" · Leitung":"";u.Wort(NetzText(m.name)+leader+" · "+Klartext.Klasse(m.rolle)+" · "+Mathf.Clamp(m.hp,0,Mathf.Max(0,m.maxhp))+" / "+Mathf.Max(0,m.maxhp)+" · "+ab,x+30,y+115+zeile++*35,16,Text);}if(zeile==0)u.Wort("Du bist in keiner Gruppe.",x+30,y+115,16,Grau);
+ if(g.mitglieder.Length>0&&u.Knopf("Gruppe verlassen",x+30,y+320,190,40,false,netzAusstehend==""))NetzGruppeVerlassen();NetzBeuteRegel(x,y);int wer=suchLage?.bewerbungen.Length??0;if(u.Knopf("Gruppensuche"+(wer>0?" · "+wer:""),x+590,y+320,230,40,wer>0||g.mitglieder.Length==0)){NetzSucheOeffnen();return;}
+ if(NetzBeuteWahl(x,y)){if(netzHinweis!="")u.Wort(netzHinweis,x+30,y+550,14,Gold);return;}
+ u.Wort("Einladung an ausgewählte Person (max. 15 m)",x+30,y+380,15,Gold);if(u.Knopf("Einladen",x+30,y+410,170,40,false,netzAusstehend==""&&netzZiel>0)&&!NetzGruppeEinladen(netzZiel))netzHinweis="Person muss ausgewählt und höchstens 15 m entfernt sein.";
+ float rest=Mathf.Max(0,gruppenAblauf-Time.unscaledTime);if(g.einladung>0&&rest>0){u.Wort("Einladung von "+NetzText(g.vonName)+" · "+Mathf.CeilToInt(rest)+" s",x+270,y+380,15,Gold);if(u.Knopf("Annehmen",x+270,y+410,155,40,false,netzAusstehend==""))NetzGruppeAntwort(true);if(u.Knopf("Ablehnen",x+440,y+410,155,40,false,netzAusstehend==""))NetzGruppeAntwort(false);}
+ u.Wort("Person im Register Personen auswählen. Gruppenmitglieder sind grün markiert.",x+30,y+485,14,Grau);if(netzHinweis!="")u.Wort(netzHinweis,x+30,y+550,14,Gold);
+ }
+}}

@@ -1,0 +1,1 @@
+namespace Aschflut { [System.Serializable] public class NetzFigur { public int id,hp,maxhp,stufe,figurenId,herkunft,wesen,stark; public string name,rolle,form,art,aktion,zeug,waffe,beruf,gilde; public string[] satz; public Eigenfigur gestalt; [System.NonSerialized] public int klasse=-1,klassenstufe=1,raum=-1; public float x,z,blick; } }

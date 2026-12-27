@@ -1,0 +1,4 @@
+{% extends 'grund.html' %}
+{% block titel %}Kennwort vergessen: Aschflut{% endblock %}
+{% block inhalt %}<h1>Kennwort vergessen</h1><p class="vorspann">Gib deine Adresse ein. Du bekommst einen Link für ein neues Kennwort.</p>{{ b.allgemein(nein) }}
+{% call b.form('/vergessen','formular') %}{{ b.feld('mail','E-Mail','email','','',nein,'required autocomplete="email" maxlength="200"') }}<button class="haupt">Link anfordern</button>{% endcall %}{% endblock %}
